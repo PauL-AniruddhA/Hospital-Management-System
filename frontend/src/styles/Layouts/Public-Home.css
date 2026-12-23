@@ -1,0 +1,1358 @@
+/* =========================================
+   TOPBAR BASE
+========================================= */
+
+.publictopbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 80px);
+  z-index: 1000;
+  box-sizing: border-box;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* TRANSPARENT HOMEPAGE */
+
+.pulictopbar-home {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* SOLID TOPBAR */
+
+.publictopbar-scrolled {
+  background: #0b3a6e;
+  backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   LEFT SECTION
+========================================= */
+
+.public-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  margin-left: 2%;
+  white-space: nowrap;
+}
+
+.public-topbar-left svg {
+  color: #ff4a4a;
+  flex-shrink: 0;
+}
+
+.public-topbar-left strong {
+  color: white;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   RIGHT SECTION
+========================================= */
+
+.public-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 25px);
+  margin-right: 2%;
+}
+
+.public-topbar-right > a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.public-topbar-right > a:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.public-topbar-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.public-topbar_login-btn {
+  width: 100px;
+  height: 29px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: linear-gradient(
+    to bottom right,
+    #2e8eff,
+    rgba(67, 115, 170, 0)
+  );
+  background-color: rgba(66, 96, 131, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+.public-topbar_login-btn:hover {
+  transform: translateY(-1px);
+}
+
+.public-topbar_user-profile-inner {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 15px;
+  background-color: #172fb8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.public-topbar_notification-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.public-topbar_notification-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.public-topbar_notification-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================
+   PROFILE DROPDOWN
+========================================= */
+
+.public-topbar_profile-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+/* PROFILE TRIGGER */
+
+.public-topbar_profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.public-topbar_profile-trigger:hover,
+.public-topbar_profile-trigger.active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.public-topbar_avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.public-topbar_greeting {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.public-topbar_profile-trigger > svg {
+  transition: transform 0.25s ease;
+}
+
+.public-topbar_profile-trigger > svg.rotated {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================
+   DROPDOWN CONTAINER
+========================================= */
+
+.public-topbar_profile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 255px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1100;
+
+  box-shadow:
+    0 12px 35px rgba(15, 35, 65, 0.16),
+    0 3px 8px rgba(15, 35, 65, 0.05);
+
+  animation: topbarDropdownIn 0.2s ease forwards;
+}
+
+@keyframes topbarDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   DROPDOWN PROFILE HEADER
+========================================= */
+
+.public-topbar_menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 16px;
+  background: #f7faff;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.public-topbar_menu-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e4efff;
+  color: #2162a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.public-topbar_menu-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.public-topbar_menu-user-info strong {
+  font-size: 13px;
+  color: #24364b;
+  font-weight: 700;
+}
+
+.public-topbar_menu-user-info span {
+  font-size: 11px;
+  color: #718096;
+  text-transform: capitalize;
+}
+
+
+/* =========================================
+   MENU SECTION
+========================================= */
+
+.public-topbar_menu-section {
+  padding: 12px 9px;
+}
+
+.public-topbar_menu-label {
+  display: block;
+  padding: 3px 10px 9px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.public-topbar_menu-section a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px;
+  border-radius: 7px;
+
+  color: #475569;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    padding 0.2s ease;
+}
+
+.public-topbar_menu-section a svg {
+  color: #71849b;
+  flex-shrink: 0;
+}
+
+.public-topbar_menu-section a:hover {
+  background: #eff6ff;
+  color: #1761a5;
+  padding-left: 14px;
+}
+
+.public-topbar_menu-section a:hover svg {
+  color: #1761a5;
+}
+
+
+/* =========================================
+   LOGOUT FOOTER
+========================================= */
+
+.public-topbar_menu-footer {
+  padding: 9px;
+  border-top: 1px solid #edf0f4;
+}
+
+.public-topbar_logout-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 7px;
+
+  color: #dc4545;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.public-topbar_logout-link:hover {
+  background: #fff1f1;
+}
+
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .topbar {
+    padding: 0 35px;
+  }
+
+  .public-topbar-right {
+    gap: 15px;
+  }
+
+  .public-topbar-left {
+    margin-left: 0;
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+  .topbar {
+    padding: 0 22px;
+  }
+
+  .public-topbar-left {
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .public-topbar-right {
+    gap: 11px;
+    margin-right: 0;
+  }
+
+  .public-topbar-right > a {
+    font-size: 10px;
+  }
+
+  .public-topbar_login-btn {
+    width: 85px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .topbar {
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .public-topbar-right {
+    display: none;
+  }
+
+  .public-topbar-left {
+    margin: 0;
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .topbar {
+    height: 36px;
+  }
+
+  .public-topbar-left {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .public-topbar-left svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
+
+
+   /* ===== NAVBAR ===== */
+
+.publicnavbar {
+  position: fixed;
+  top: var(--topbar-height);
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  z-index: 500;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.publicnavbar-transparent {
+  background: transparent;
+  /* backdrop-filter: none; */
+  box-shadow: none;
+}
+.publicnavbar-solid {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.public-navbar-container {
+  width: 100%;
+  max-width: 1500px;
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  
+}
+
+/* ===========================
+   HOME HERO STATE
+=========================== */
+
+.publicnavbar-transparent .public-nav-dropdown,
+.publicnavbar-transparent .public-nav-linked a,
+.publicnavbar-transparent .public-navbar-links li {
+  color: #ffffff;
+}
+
+.publicnavbar-transparent .public-nav-dropdown:hover,
+.publicnavbar-transparent .public-nav-linked a:hover {
+  color: rgba(255,255,255,0.85);
+}
+.publicnavbar-transparent .public-nav-dropdown svg {
+  color: white;
+}
+.publicnavbar-transparent .appointment-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.9);
+  color: white;
+}
+
+.publicnavbar-transparent .appointment-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* ===== LOGO ===== */
+.public-navbar-logo{
+  margin-left: 40px;
+}
+.public-navbar-logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+/* ===== LINKS ===== */
+
+.public-navbar-links {
+  margin-left: 140px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+}
+.public-navbar-links li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size);
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.public-navbar-links li:hover {
+  color: var(--primary);
+}
+
+/* for AboutUs and Specialities */
+.public-nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 80px;
+  cursor: pointer;
+  font-size: var(--font-size);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.public-nav-dropdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 16px;
+  width: 0;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+.public-nav-dropdown:hover::after {
+  width: 100%;
+}
+.public-nav-dropdown svg {
+  transition: transform 0.3s ease;
+}
+.public-nav-dropdown:hover svg {
+  transform: rotate(180deg);
+}
+
+
+
+/* ===== ABOUT DROPDOWN ===== */
+.public_about-dropdown {
+  position: relative;
+}
+
+.public_about-menu {
+  position: absolute;
+  top: calc(100% - 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.12),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 499;
+}
+.public_about-dropdown:hover .public_about-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(4px);
+}
+.public_about-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+.public_about-menu-item:hover {
+  background: var(--select-background);
+  color: #1f5aa6;
+  padding-left: 34px;
+}
+.public_about-arrow {
+  opacity: 0;
+  color: #0f4d92;
+  font-size: 16px;
+  font-weight: 700;
+  transform: translateX(-8px);
+  transition: all 0.25s ease;
+}
+.public_about-menu-item:hover .public_about-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+
+
+
+/* =====MEGA MENUE===== */
+.public_mega-menu-header {
+  position: relative;
+  overflow: hidden;
+  background: #0f3292;
+  color: white;
+  font-size: var(--font-size);
+  font-weight: 700;
+  padding: 18px 30px;
+  letter-spacing: 1px;
+}
+.public_mega-menu-header::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer {
+  0% {
+    left: -40%;
+  }
+
+  100% {
+    left: 140%;
+  }
+}
+
+.public_mega-menu {
+  position: absolute;
+  /* margin-top: -11px; */
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1180px;
+  max-width: 50vw;
+  background: #f8fafc;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 499;
+}
+.public-nav-dropdown:hover .public_mega-menu {
+  opacity: 1;
+  visibility: visible;
+  
+}
+.public_mega-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 32px;
+  row-gap: 28px;
+  padding: 34px 36px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+.public_mega-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 7px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #3f4b5f;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 0.2;
+  transition: all 0.2s ease;
+}
+.public_menu-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c7d0db;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+.public_menu-text {
+  flex: 1;
+}
+.public_menu-arrow {
+  opacity: 0;
+  color: #0f4d92;
+  font-size: 18px;
+  font-weight: 700;
+  transform: translateX(-6px);
+  transition: all 0.25s ease;
+}
+
+.public_mega-menu-item:hover {
+  background: var(--select-background);
+  color: #0f4d92;
+  transform: translateX(4px);
+  box-shadow:0 4px 12px rgba(15,77,146,0.08);
+}
+.public_mega-menu-item:hover .public_menu-dot {
+  background: #0f4d92;
+  transform: scale(1.15);
+}
+.public_mega-menu-item:hover .public_menu-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.public_mega-menu-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 30px;
+  border-top: 1px solid #eef2f7;
+}
+
+.public_view-all-btn {
+  display: flex;
+  align-items: center;
+  border: 1px solid #bfd2e7;
+  background: rgb(234 243 255);
+  color: #0f4d92;
+  padding: 6px 17px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.public_view-all-btn:hover {
+  background: #dcecff;
+  border-color: #0f4d92;
+  transform: translateY(-2px);
+  box-shadow:0 8px 20px rgba(15,77,146,0.12);
+}
+.public_view-all-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.public_view-all-btn:focus-visible {
+  outline: none;
+  box-shadow:0 0 0 3px rgba(15,77,146,0.18);
+}
+
+/* for find a doctor , health Insurance and international patients */
+.public-nav-linked a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: var(--font-size);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.public-nav-linked a:hover {
+  color: var(--primary);
+}
+
+/* ===== BUTTON ===== */
+
+.public_appointment-btn {
+  margin:0px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 10px;
+  background: #1f5aa6;
+  color: #ffffff;
+  font-size: var(--font-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.public_appointment-btn:hover {
+  background: #174b8d;
+}
+
+
+/* ===================================
+   LAPTOP
+=================================== */
+
+@media (max-width: 1200px) {
+
+  .public-navbar-container {
+    padding: 0 40px;
+  }
+
+  .public-navbar-logo {
+    margin-left: 0;
+  }
+
+  .public-navbar-links {
+    margin-left: 40px;
+    gap: 22px;
+  }
+
+  .public_mega-menu {
+    width: 1000px;
+  }
+}
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 992px) {
+
+  .public-navbar-container {
+    padding: 0 24px;
+  }
+
+  .public-navbar-links {
+    margin-left: 0;
+    gap: 16px;
+  }
+
+  .public-navbar-links li,
+  .public-nav-linked a,
+  .public-nav-dropdown {
+    font-size: 13px;
+  }
+
+  .public_appointment-btn {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .public_mega-menu {
+    width: 92vw;
+  }
+
+  .public_mega-menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 768px) {
+
+  .public-navbar-container {
+    padding: 0 16px;
+  }
+
+  .public-navbar-logo img {
+    height: 50px;
+  }
+
+  .public-navbar-links {
+    display: none;
+  }
+
+  .public_appointment-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
+
+/* ===================================
+   SMALL MOBILE
+=================================== */
+
+@media (max-width: 480px) {
+
+  .public-navbar {
+    top: 36px;
+  }
+
+  .public-navbar-logo img {
+    height: 44px;
+  }
+
+  .public_appointment-btn {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+}
+
+
+.public-footer {
+  background: linear-gradient(
+    135deg,
+    #031d47 0%,
+    #062a63 50%,
+    #083877 100%
+  );
+  color: #ffffff;
+  padding: 80px 0 30px;
+  position: relative;
+}
+
+.public-footer__container {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+}
+
+/* ========================
+   TOP SECTION
+======================== */
+
+.public-footer__top {
+  display: grid;
+  grid-template-columns: 1.8fr repeat(3, 1fr);
+  gap: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ========================
+   BRAND
+======================== */
+
+.public-footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.public-footer__logo-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.public-footer__logo-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.public-footer__logo-tag {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+}
+
+.public-footer__brand-desc {
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+/* ========================
+   CONTACTS
+======================== */
+
+.public-footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.public-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255,255,255,0.85);
+}
+.public-footer__contact-item_1 {
+    padding-top: 5px;
+    color: #c5308b;
+}
+
+.public-footer__contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.public-footer__contact-item a:hover {
+  color: #67b7ff;
+}
+
+/* ========================
+   SOCIAL
+======================== */
+
+.public-footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.public-footer__social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.public-footer__social-btn:hover {
+  transform: translateY(-4px);
+  background: #2f80ed;
+  border-color: #2f80ed;
+}
+
+/* ========================
+   LINKS
+======================== */
+
+.public-footer__link-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.public-footer__link-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.public-footer__link-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 35px;
+  height: 2px;
+  background: #4da3ff;
+}
+
+.public-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.public-footer__links li {
+  margin-bottom: 12px;
+}
+
+.public-footer__link {
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.public-footer__link:hover {
+  color: #6ab8ff;
+  padding-left: 5px;
+}
+
+/* ========================
+   BADGES
+======================== */
+
+.public-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.public-footer__badge {
+  padding: 12px 22px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  backdrop-filter: blur(10px);
+
+  transition: all 0.3s ease;
+}
+
+.public-footer__badge:hover {
+  transform: translateY(-3px);
+  background: rgba(77,163,255,0.18);
+}
+
+/* ========================
+   BOTTOM BAR
+======================== */
+
+.public-footer__bottom {
+  padding-top: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.public-footer__copy {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+}
+
+.public-footer__legal {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.public-footer__legal a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.public-footer__legal a:hover {
+  color: #6ab8ff;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+
+/* ===================================
+   LARGE TABLETS
+=================================== */
+
+@media (max-width: 1024px) {
+  .public-footer__top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .public-footer__brand {
+    grid-column: span 2;
+  }
+}
+
+/* ===================================
+   TABLETS
+=================================== */
+
+@media (max-width: 768px) {
+
+  .public-footer {
+    padding: 60px 0 25px;
+  }
+
+  .public-footer__top {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .public-footer__brand {
+    grid-column: auto;
+  }
+
+  .public-footer__logo {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .public-footer__brand-desc {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .public-footer__contacts {
+    align-items: center;
+  }
+
+  .public-footer__social {
+    justify-content: center;
+  }
+
+  .public-footer__link-group {
+    text-align: center;
+  }
+
+  .public-footer__link-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .public-footer__bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .public-footer__legal {
+    justify-content: center;
+  }
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 576px) {
+
+  .public-footer {
+    padding: 50px 0 20px;
+  }
+
+  .public-footer__logo-name {
+    font-size: 22px;
+  }
+
+  .public-footer__logo-tag {
+    font-size: 13px;
+  }
+
+  .public-footer__brand-desc {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .public-footer__contact-item {
+    font-size: 14px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .public-footer__social {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .public-footer__social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .public-footer__badges {
+    gap: 10px;
+  }
+
+  .public-footer__badge {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .public-footer__legal {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .public-footer__copy {
+    font-size: 13px;
+  }
+}

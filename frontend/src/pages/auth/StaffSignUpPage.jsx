@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import api from '../../api/axiosConfig';
-import "../../styles/Auth/register-page.css";
+import "../../styles/Auth/staff-signup.css";
 
 function StaffSignUpPage(){
     const[name,setName] = useState("");

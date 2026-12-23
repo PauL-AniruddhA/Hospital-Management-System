@@ -20,32 +20,416 @@
     );
 }
 
-/* ==========================
-   HERO SECTION
-========================== */
 
-.hero-section {
-  background: #081019;
-  position: relative;
-  height: 90vh;
-  min-height: 600px;;
-  overflow: hidden;
-}
-.hero-image {
+.ams-public-home {
+  --ams-blue: #0879ce;
+  --ams-deep-blue: #06477e;
+  --ams-navy: #07345f;
+  --ams-cyan: #31c9ee;
+  --ams-pale-blue: #dcefff;
+
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: center center;
+  overflow: hidden;
+  background: #ffffff;
+
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
-.hero-slide {
+
+
+/* ==========================================================
+   3. HERO SECTION
+========================================================== */
+
+.ams-hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  height: clamp(656px, 84vh, 820px);
+  min-height: 650px;
+
+  overflow: hidden;
+
+  /* background: #ffffff; */
+}
+
+/* ==========================================================
+   4. INDEPENDENT HERO WAVE DESIGN
+   No pseudo-elements
+   No image effects attached to wave
+========================================================== */
+.ams-hero-wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px; /* hides hairline gap */
+  width: 100%;
+  height: clamp(70px, 8vw, 135px);
+  z-index: 4; /* above image, below text and search */
+  display: block;
+  pointer-events: none;
+}
+
+/* ==========================================================
+   5. HERO IMAGE CONTAINER
+========================================================== */
+
+.ams-hero-media {
+  position: absolute;
+  inset: -3%;
+  z-index: 2;
+  overflow: hidden;
+  transform-origin: center center;
+  animation: ams-shared-camera 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes ams-shared-camera {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: scale(1.08) translate3d(-0.3%, -0.15%, 0);
+  }
+  50% {
+    transform: scale(1.10) translate3d(-0.6%, -0.3%, 0);
+  }
+  75% {
+    transform: scale(1.08) translate3d(-0.3%, -0.15%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+}
+
+.ams-hero-image {
+  position: absolute;
+  height: 128%;
+  inset: 0;
+  z-index: 1;
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  opacity: 1;
+  transform: none;
+}
+
+.ams-hero-image-next {
   position: absolute;
   inset: 0;
+  z-index: 2;
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
   opacity: 0;
-  transition: opacity 2.5s ease-in-out;
+  clip-path: ellipse( 0% 0% at 0% 50% );
+  transform: none;
+  transition:
+    opacity 2s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, clip-path;
 }
-.hero-slide.active {
+
+.ams-hero-image-next.reveal {
+  opacity: 1;
+  clip-path: ellipse(150% 180% at 0% 50%);
+}
+
+
+
+/* ==========================================================
+   6. HERO DARK OVERLAY
+========================================================== */
+
+.ams-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,         /* starts after the top overlay */
+    rgba(3, 45, 100, 0.55) 62%,
+    rgba(4, 55, 120, 0.90) 80%,
+    #032f66 100%
+  );
+}
+/* ==========================================================
+   7. CENTERED HERO CONTENT
+========================================================== */
+
+.ams-hero-center {
+  position: absolute;
+
+  bottom: 135px;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(94%, 1250px);
+
+  text-align: center;
+
+  color: #ffffff;
+
+  z-index: 5;
+}
+
+/* WELCOME TEXT */
+
+.ams-hero-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin-bottom: 15px;
+
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 4px;
+
+  color: #ffffff;
+    opacity: 0;
+  animation: heroContentReveal 0.7s ease-out 0.1s forwards;
+}
+
+.ams-hero-welcome span {
+  width: 47px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, .9);
+}
+
+/* MAIN HEADING */
+
+.ams-hero-center h1 {
+  margin: 0;
+
+  font-size: clamp(30px, 3.1vw, 45px);
+  line-height: 1.2;
+
+  font-weight: 850;
+  letter-spacing: -1.3px;
+
+  color: #ffffff;
+
+  text-shadow: 0 3px 14px rgba(0, 0, 0, .3);
+    opacity: 0;
+  animation: heroContentReveal 0.85s ease-out 0.35s forwards;
+}
+
+.ams-hero-center h1 span {
+  color: #39d0f0;
+}
+
+/* CYAN UNDERLINE */
+
+.ams-heading-underline {
+  width: 270px;
+  height: 8px;
+
+  margin: 13px auto 0;
+
+  border-top: 5px solid #36c9ed;
+
+  border-radius: 50%;
+
+  transform: rotate(-3deg);
+
+  opacity: .95;
+    transform: scaleX(0);
+  transform-origin: center;
+  animation: heroUnderlineReveal 0.7s ease-out 0.8s forwards;
+}
+@keyframes heroContentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroUnderlineReveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+/* ==========================================================
+   8. SINGLE SEARCH BAR
+========================================================== */
+
+/* ==============================
+   SEARCH BAR ENTRANCE ANIMATION
+============================== */
+
+.ams-hero-search {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 70px;
+
+  transform: translateX(-50%);
+
+  width: min(55%, 1100px);
+  min-height: 82px;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    142px;
+
+  align-items: center;
+  padding: 6px;
+
+  background: #ffffff;
+  border: 6px solid #0879ce;
+  border-radius: 55px;
+
+  box-shadow:
+    0 5px 18px rgba(0, 53, 111, .2),
+    0 0 0 3px rgba(104, 192, 255, .12);
+
+  animation: searchEntrance 1s cubic-bezier(.22, 1, .36, 1) 1s both;
+}
+
+/* Search entrance */
+@keyframes searchEntrance {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* SEARCH INPUT */
+
+.ams-search-field {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 0 25px;
+
+  color: #0879ce;
+}
+
+.ams-search-field svg {
+  flex-shrink: 0;
+}
+
+.ams-search-field input {
+  width: 100%;
+  min-width: 0;
+
+  height: 54px;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: #263d56;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ams-search-field input::placeholder {
+  color: #758496;
   opacity: 1;
 }
+
+/* LOCATION SELECTOR */
+
+.ams-search-location {
+  height: 36px;
+
+  padding: 0 17px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  border-left: 1px solid #bdcbd9;
+
+  color: #0879ce;
+
+  white-space: nowrap;
+}
+
+.ams-search-location select {
+  appearance: none;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #263b53;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.ams-search-location > svg:last-child {
+  color: #244a70;
+  flex-shrink: 0;
+}
+
+/* SEARCH BUTTON */
+
+.ams-search-button {
+  min-height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 30px;
+  background: #0879ce;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.ams-search-button:hover {
+  background: #045ca7;
+}
+
+.ams-search-button:hover svg {
+  transform: translateX(3px);
+}
+
+.ams-search-button svg {
+  transition: transform .2s ease;
+}
+
+
 
 /* =========================
     Quick Access Section 
@@ -53,20 +437,23 @@
 
 .quick-access {
   display: grid; 
-  grid-template-columns: repeat(3, 1fr);
+  /* grid-template-columns: repeat(3, 1fr); */
+  grid-template-columns: repeat(4, 1fr);
   width: 100%;
-  background: #fff;
+  background: #e3efff;
   border-top: 1px solid #e5e7eb;
   border-bottom: 1px solid #e5e7eb;
 }
 .quick-links {
-  padding: 1.46rem 6rem;
+  /* padding: 1.46rem 6rem; */
+  padding: 1.46rem 3rem;
   display: flex;
   text-decoration: none;
   color: #334155;
   border-right: 1px solid #e5e7eb;
   transition: all 0.3s ease;
   gap: 2rem;
+  border-radius: 50px;
 }
 .quick-text{
   margin-left: -1rem;
@@ -84,6 +471,7 @@
 .quick-links:hover {
   background-color: #f6faff;
   box-shadow: inset 0 0 0 1px #cbd5e1;
+  border-radius: 50px;
 }
 .quick-links:hover .quick-icon {
   color: #0056D6;
@@ -137,13 +525,11 @@
 .exp .department-card {
   height: 150px;
 }
-
 .exp-footer {
   display: flex;
   justify-content: center;
   margin: 20px 0px 0px 0px;
 }
-
 .exp-all-btn {
   display: flex;
   align-items: center;
@@ -158,7 +544,6 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
-
 .exp-all-btn:hover {
   background: #0f3b6e;
   color: white;
@@ -167,7 +552,6 @@
   transform: translateY(-3px);
   box-shadow: 0 12px 25px rgba(15, 59, 110, 0.18);
 }
-
 .exp-all-btn:active {
   transform: scale(0.97);
 }
@@ -187,7 +571,6 @@
     #0d3769 100%
   );
 }
-
 .top-showcase{
   width:90%;
   max-width:1400px;
@@ -199,7 +582,6 @@
 
   align-items:stretch;
 }
-
 .advertisement-image{
   position:relative;
   overflow:hidden;
@@ -221,7 +603,6 @@
 
   pointer-events:none;
 }
-
 .advertisement-image img{
   width:100%;
   height:100%;
@@ -251,7 +632,6 @@
 
   z-index:-1;
 }
-
 .bottom-description{
   width:90%;
   max-width:1400px;
@@ -260,7 +640,6 @@
 
   text-align:center;
 }
-
 .bottom-description h2{
   font-size:44px;
   color:#ffffff;
@@ -268,7 +647,6 @@
   margin-bottom:25px;
   line-height:1.2;
 }
-
 .typewriter-box{
   background:
   rgba(255,255,255,.08);
@@ -287,7 +665,6 @@
 
   padding:35px;
 }
-
 .typewriter-box p{
   font-size:18px;
   color: rgba(255,255,255,.85);
@@ -295,88 +672,6 @@
   line-height:2;
 }
 
-
-/* ==========================
-   HERO ANIMATION
-========================== */
-.aerial-animation {
-  animation: aerialDrone 16s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes aerialDrone {
-
-  0% {
-    transform:
-      scale(1.05)
-      translateX(0%)
-      translateY(0%);
-  }
-
-  25% {
-    transform:
-      scale(1.08)
-      translateX(1%)
-      translateY(-0.3%);
-  }
-
-  50% {
-    transform:
-      scale(1.12)
-      translateX(2%)
-      translateY(-0.8%);
-  }
-
-  75% {
-    transform:
-      scale(1.08)
-      translateX(1%)
-      translateY(-0.3%);
-  }
-
-  100% {
-    transform:
-      scale(1.05)
-      translateX(0%)
-      translateY(0%);
-  }
-}
-
-.entrance-animation {
-  animation: entrancePush 16s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes entrancePush {
-
-  0% {
-    transform:
-      scale(1.05)
-      translateY(0%);
-  }
-
-  25% {
-    transform:
-      scale(1.08)
-      translateY(-0.2%);
-  }
-
-  50% {
-    transform:
-      scale(1.12)
-      translateY(-0.8%);
-  }
-
-  75% {
-    transform:
-      scale(1.08)
-      translateY(-0.2%);
-  }
-
-  100% {
-    transform:
-      scale(1.05)
-      translateY(0%);
-  }
-}
 
 /* ==========================
    RESPONSIVE
@@ -451,4 +746,334 @@
   .typewriter-box p{
     font-size:16px;
   }
+}
+/* ==========================================================
+   9. RESPONSIVE - LAPTOP / TABLET
+========================================================== */
+
+@media (max-width: 1150px) {
+
+  .ams-tagline {
+    display: none;
+  }
+
+  .ams-navigation {
+    gap: 15px;
+  }
+
+  .ams-navigation a {
+    font-size: 11px;
+  }
+
+  .ams-navbar-actions {
+    gap: 10px;
+  }
+
+  .ams-hero-search {
+    width: 82%;
+  }
+
+}
+
+/* ==========================================================
+   10. RESPONSIVE - TABLET
+========================================================== */
+
+@media (max-width: 900px) {
+
+  .ams-topbar {
+    padding: 0 20px;
+  }
+
+  .ams-topbar-links {
+    display: none;
+  }
+
+  .ams-navbar {
+    min-height: 72px;
+    padding: 0 20px;
+  }
+
+  /* MOBILE NAVIGATION */
+
+  .ams-navigation {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 1px);
+    left: 0;
+
+    width: 100%;
+
+    padding: 22px;
+
+    background: #ffffff;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    border-radius: 0 0 12px 12px;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+  }
+
+  .ams-navigation.open {
+    display: flex;
+  }
+
+  .ams-navigation a {
+    font-size: 13px;
+  }
+
+  .ams-mobile-toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .ams-navbar-actions {
+    margin-left: auto;
+  }
+
+  /* HERO */
+
+  .ams-hero {
+    height: 760px;
+    min-height: 760px;
+  }
+
+  .ams-hero-center {
+    top: 53%;
+  }
+
+  .ams-hero-search {
+    width: 90%;
+    bottom: 110px;
+  }
+
+}
+
+/* ==========================================================
+   11. RESPONSIVE - MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+
+  /* TOPBAR */
+
+  .ams-topbar {
+    min-height: 38px;
+    padding: 0 12px;
+  }
+
+  .ams-topbar-emergency {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .ams-topbar-location,
+  .ams-topbar-divider {
+    display: none;
+  }
+
+  /* NAVBAR */
+
+  .ams-navbar {
+    min-height: 65px;
+    padding: 0 13px;
+    gap: 8px;
+  }
+
+  .ams-logo-image {
+    width: 95px;
+    height: 48px;
+  }
+
+  .ams-logo-divider {
+    display: none;
+  }
+
+  .ams-navbar-actions {
+    gap: 7px;
+  }
+
+  .ams-profile-btn,
+  .ams-notification-btn {
+    display: none;
+  }
+
+  .ams-appointment-btn {
+    min-height: 39px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .ams-appointment-btn span {
+    display: none;
+  }
+
+  /* HERO DIMENSIONS */
+
+  .ams-hero {
+    height: 690px;
+    min-height: 690px;
+  }
+
+  /* MOBILE WAVE GEOMETRY */
+
+  .ams-wave-pale {
+    clip-path: ellipse(
+      235% 300% at 50% -205%
+    );
+  }
+
+  .ams-wave-blue {
+    clip-path: ellipse(
+      205% 300% at 50% -205%
+    );
+  }
+
+  .ams-hero-media {
+    clip-path: ellipse(
+      190% 300% at 50% -205%
+    );
+  }
+
+  /* HERO IMAGE */
+
+  .ams-hero-image,
+  .ams-hero-image-next {
+    background-position: center center;
+  }
+
+  /* HERO TEXT */
+
+  .ams-hero-center {
+    top: 49%;
+    width: 94%;
+  }
+
+  .ams-hero-welcome {
+    font-size: 10px;
+    letter-spacing: 2px;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+
+  .ams-hero-welcome span {
+    width: 20px;
+  }
+
+  .ams-hero-center h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    line-height: 1.22;
+    letter-spacing: -.6px;
+  }
+
+  .ams-heading-underline {
+    width: 150px;
+    margin-top: 12px;
+    height: 5px;
+    border-top-width: 3px;
+  }
+
+  /* SEARCH BAR */
+
+  .ams-hero-search {
+    width: 92%;
+    bottom: 105px;
+
+    min-height: auto;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    padding: 6px;
+
+    border-width: 4px;
+    border-radius: 24px;
+
+    gap: 4px;
+  }
+
+  .ams-search-field {
+    width: 100%;
+    padding: 0 11px;
+    gap: 9px;
+  }
+
+  .ams-search-field svg {
+    width: 20px;
+  }
+
+  .ams-search-field input {
+    height: 43px;
+    font-size: 11px;
+  }
+
+  .ams-search-location {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0 8px;
+    border-left: none;
+  }
+
+  .ams-search-location select {
+    max-width: 120px;
+    font-size: 11px;
+  }
+
+  .ams-search-location > svg:first-child {
+    width: 18px;
+  }
+
+  .ams-search-button {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .ams-search-button svg {
+    width: 15px;
+  }
+
+}
+
+/* ==========================================================
+   12. REDUCED MOTION ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+   .ams-hero-media {
+    animation: none;
+    transform: scale(1.02);
+  }
+  .ams-hero-image {
+    animation: none;
+    transform: none;
+  }
+  .ams-hero-image-next {
+    transition: opacity .2s ease;
+    transform: none;
+    clip-path: none;
+  }
+  .ams-appointment-btn,
+  .ams-search-button,
+  .ams-search-button svg {
+    transition: none;
+  }
+  .ams-hero-welcome,
+  .ams-hero-center h1,
+  .ams-heading-underline,
+  .ams-hero-search {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
 }

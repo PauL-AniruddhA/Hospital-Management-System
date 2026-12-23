@@ -1,39 +1,697 @@
-.register-container {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #5882c2;
+
+/* ==================================================
+   AMS HOSPITAL - REGISTRATION PAGE
+   OTP Removed | Availability Validation
+================================================== */
+
+.register-page-card {
+    width: 100%;
+    max-width: 610px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 clamp(10px, 2vw, 20px);
+    background: #ffffff;
+    overflow: hidden;
+    color: #243b59;
+    font-family: inherit;
+    isolation: isolate;
 }
 
-.register-form {
-  width: 350px;
-  padding: 30px;
-  background-color: white;
-  border-radius: 10px;
+/* DECORATION */
 
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-
-  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+.register-page-decoration {
+    position: absolute;
+    z-index: -1;
+    width: 180px;
+    height: 180px;
+    top: -110px;
+    right: -90px;
+    border-radius: 50%;
+    background: rgba(23, 105, 232, 0.045);
+    pointer-events: none;
 }
 
-.register-form h1 {
-  text-align: center;
+.register-page-accent {
+    width: 42px;
+    height: 3px;
+    margin-top: 2px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0879c5, #42b9ec);
 }
 
-.register-form input,
-.register-form select {
-  padding: 10px;
-  font-size: 16px;
+/* HEADING */
+
+.register-page-heading {
+    width: 100%;
+    margin: 22px 0 28px;
+    text-align: center;
 }
 
-.register-form button {
-  padding: 10px;
-  background-color: #1976d2;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
+.register-page-heading h1 {
+    margin: 0;
+    color: #1b3150;
+    font-size: clamp(23px, 2.5vw, 29px);
+    font-weight: 750;
+    letter-spacing: -0.9px;
 }
+
+.register-page-heading h1 span {
+    color: #0879c5;
+}
+
+/* FORM */
+
+.register-page-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* COMMON VERIFICATION ROW */
+
+.register-verification-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* INPUT FIELDS */
+
+.register-page-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px 0 14px;
+    background: #f9fbfe;
+    border: 1px solid #dfe8f2;
+    border-radius: 9px;
+    color: #8b9bb0;
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background 200ms ease;
+}
+
+.register-page-input:focus-within {
+    background: #ffffff;
+    border-color: #1683d0;
+    box-shadow: 0 0 0 3px rgba(22, 131, 208, 0.09);
+}
+
+.register-page-input > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #8395ac;
+}
+
+.register-page-input input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #243b59;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.register-page-input input::placeholder {
+    color: #a3afbf;
+    opacity: 1;
+}
+
+/* SUCCESS INPUT STATE */
+
+.register-page-input.is-success {
+    background: #f0fbf4;
+    border-color: #36b875;
+}
+
+.register-page-input.is-success:focus-within {
+    background: #f5fff8;
+    border-color: #24a861;
+    box-shadow: 0 0 0 3px rgba(54, 184, 117, 0.10);
+}
+
+/* ERROR / ALREADY REGISTERED INPUT */
+
+.register-page-input.is-taken {
+    background: #fff5f5;
+    border-color: #e05252;
+}
+
+.register-page-input.is-taken:focus-within {
+    background: #fffafa;
+    border-color: #d94343;
+    box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.09);
+}
+
+.register-page-input.is-taken > svg {
+    color: #d94b4b;
+}
+
+.register-page-input.is-taken input {
+    color: #b83232;
+}
+
+/* MAIN NAME INPUT */
+
+.register-main-input {
+    flex: 1;
+}
+
+/* CONNECTOR LINE */
+
+.register-connector {
+    width: 22px;
+    height: 1.5px;
+    flex-shrink: 0;
+    background: #9baaba;
+}
+
+/* BOXED TICK */
+
+.register-tick-box {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    /* border: 1px solid #dfe8f2;
+    background: #f9fbfe; */
+    border-radius: 12px;
+    color: transparent;
+    transition: all 200ms ease;
+}
+
+.register-tick-box.is-verified {
+    background: #f0fbf4;
+    /* border: 1.5px solid #36b875; */
+    color: #20a45a;
+    box-shadow: 0 2px 8px rgba(54, 184, 117, 0.08);
+}
+
+.register-tick-box svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+/* =========================================
+   EMAIL / PHONE WARNING TOOLTIP
+========================================= */
+
+.register-tick-box.is-warning {
+    position: relative;
+    background: #fff5f5;
+    /* border: 1.5px solid #e05252; */
+    color: #dc3e3e;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(224, 82, 82, 0.08);
+}
+
+/* .register-tick-box.is-warning svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+} */
+
+/* TOOLTIP BODY */
+
+.register-tick-box.is-warning::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    z-index: 1000;
+    top: 147%;
+    right: 0;
+    /* bottom: calc(100% + 11px);
+    left: 50%; */
+
+    width: max-content;
+    max-width: 250px;
+    min-width: 190px;
+
+    padding: 11px 14px;
+
+    background: #ffffff;
+    color: #252525;
+
+    border: 1px solid #777777;
+    border-radius: 5px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.16);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, 5px);
+    transition:
+        opacity 150ms ease,
+        transform 150ms ease,
+        visibility 150ms ease;
+}
+
+/* TOOLTIP ARROW */
+
+.register-tick-box.is-warning::before {
+    content: "";
+
+    position: absolute;
+    z-index: 1001;
+    top: calc(100% + 10px);
+    right: 270px;
+
+    width: 11px;
+    height: 11px;
+
+    background: #ffffff;
+    border-top: 1px solid #777777;
+    border-left: 1px solid #777777;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(-50%) rotate(45deg);
+    transition: opacity 150ms ease;
+}
+
+/* SHOW ON HOVER / KEYBOARD FOCUS */
+
+.register-tick-box.is-warning:hover::after,
+.register-tick-box.is-warning:hover::before,
+.register-tick-box.is-warning:focus-visible::after,
+.register-tick-box.is-warning:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+.register-tick-box.is-warning:hover::after,
+.register-tick-box.is-warning:focus-visible::after {
+    transform: translate(-50%, 0);
+}
+
+.register-tick-box.is-warning:focus-visible {
+    outline: 2px solid rgba(224, 82, 82, 0.25);
+    outline-offset: 3px;
+}
+
+/* KEEP TOOLTIP VISIBLE OUTSIDE THE CARD */
+
+.register-page-card {
+    overflow: visible;
+}
+
+
+
+/* EMAIL / PHONE INPUT */
+
+.register-contact-input {
+    flex: 1.2;
+}
+
+/* AVAILABILITY FEEDBACK */
+
+.register-field-feedback {
+    width: 100%;
+    margin: 5px 2px 0;
+    font-size: 10px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.register-field-feedback.is-error {
+    color: #d14343;
+}
+
+.register-field-feedback.is-success {
+    color: #24965a;
+}
+
+.register-field-feedback.is-checking {
+    color: #8293a8;
+}
+
+/* PASSWORD GROUP */
+
+.register-password-verification {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8px 36px;
+    align-items: center;
+}
+
+.register-password-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    z-index: 2;
+}
+
+/* PASSWORD CONNECTOR */
+
+
+/* =========================================
+   PASSWORD VERIFICATION CONNECTOR
+========================================= */
+
+.register-password-connector {
+    height: 60%;
+    width: 350%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOTH CONNECTOR SEGMENTS */
+
+.register-password-connector span {
+    width: 100%;
+    height: 50%;
+
+    border-right: 1.5px solid #9baaba;
+
+    opacity: 0;
+    transition:
+        opacity 300ms ease,
+        border-color 300ms ease;
+}
+
+/* FIRST CONNECTOR - PASSWORD */
+
+.register-password-connector span:first-child {
+    border-top: 1.5px solid #9baaba;
+    border-radius: 0 8px 0 0;
+}
+
+/* SECOND CONNECTOR - CONFIRM PASSWORD */
+
+.register-password-connector span:last-child {
+    border-bottom: 1.5px solid #9baaba;
+    border-radius: 0 0 8px 0;
+}
+
+/* FIRST LINE APPEARS */
+
+.register-password-connector span:first-child.is-active {
+    opacity: 1;
+    border-color: #36b875;
+}
+
+/* SECOND LINE APPEARS */
+
+.register-password-connector span:last-child.is-active {
+    opacity: 1;
+    border-color: #36b875;
+}
+
+/* FINAL TICK */
+
+.register-password-tick {
+    opacity: 0;
+    transform: scale(0.8);
+
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease;
+}
+
+/* SHOW TICK WHEN PASSWORDS MATCH */
+
+.register-password-tick.is-verified {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* PASSWORD VISIBILITY */
+
+.register-password-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #8495a9;
+    cursor: pointer;
+}
+
+.register-password-toggle svg {
+    width: 17px;
+    height: 17px;
+}
+
+.register-password-toggle:hover {
+    color: #0879c5;
+}
+
+/* PASSWORD TICK */
+
+.register-password-tick {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+/* PASSWORD HINT */
+
+.register-password-hint {
+    width: 100%;
+    margin-top: -9px;
+    padding-left: 3px;
+    color: #8492a7;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* FEEDBACK */
+
+.register-page-message {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.register-page-error {
+    color: #bd3030;
+    background: #fff3f3;
+    border: 1px solid #ffd4d4;
+}
+
+.register-page-success {
+    color: #21834e;
+    background: #f0fbf4;
+    border: 1px solid #ccebd8;
+}
+
+/* SUBMIT BUTTON */
+
+.register-page-submit {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #1688d5, #0765b7);
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(8, 121, 197, 0.17);
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease,
+        filter 200ms ease;
+}
+
+.register-page-submit svg {
+    width: 17px;
+    height: 17px;
+}
+
+.register-page-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(8, 121, 197, 0.25);
+    filter: brightness(1.04);
+}
+
+.register-page-submit:active:not(:disabled) {
+    transform: scale(0.985);
+}
+
+.register-page-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .register-page-card {
+        max-width: 610px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .register-page-card {
+        max-width: 460px;
+        padding: 20px 10px;
+        overflow: visible;
+    }
+
+    .register-page-heading {
+        margin: 18px 0 22px;
+    }
+
+    .register-page-form {
+        gap: 16px;
+    }
+
+    .register-verification-row {
+        gap: 5px;
+    }
+
+    .register-page-input {
+        min-height: 45px;
+        padding: 0 9px;
+        gap: 7px;
+    }
+
+    .register-page-input input {
+        font-size: 10px;
+    }
+
+    .register-connector {
+        width: 9px;
+    }
+
+    .register-tick-box {
+        width: 34px;
+        height: 38px;
+    }
+
+    .register-tick-box svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .register-password-verification {
+        grid-template-columns: minmax(0, 1fr) 18px 34px;
+        gap: 4px;
+    }
+
+    .register-password-connector span:nth-child(2) {
+        width: 18px;
+    }
+
+    .register-password-connector {
+        min-height: 90px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .register-page-card {
+        padding: 17px 6px;
+    }
+
+    .register-page-form {
+        gap: 13px;
+    }
+
+    .register-page-input {
+        gap: 5px;
+        padding: 0 7px;
+    }
+
+    .register-page-input > svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .register-page-input input {
+        font-size: 9px;
+    }
+
+    .register-tick-box {
+        width: 30px;
+        height: 35px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .register-page-input,
+    .register-page-submit,
+    .register-tick-box {
+        transition: none;
+    }
+}
+
+/* CHROME / EDGE AUTOFILL OVERRIDE */
+
+.register-page-input input:-webkit-autofill,
+.register-page-input input:-webkit-autofill:hover,
+.register-page-input input:-webkit-autofill:focus,
+.register-page-input input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #f9fbfe inset !important;
+    box-shadow: 0 0 0 1000px #f9fbfe inset !important;
+    -webkit-text-fill-color: #243b59 !important;
+    caret-color: #243b59 !important;
+    transition: background-color 999999s ease-in-out 0s !important;
+}
+
+/* Preserve focused input appearance */
+
+.register-page-input:focus-within input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+/* Verified input autofill */
+
+.register-page-input.is-success input:-webkit-autofill,
+.register-page-input.is-success input:-webkit-autofill:hover,
+.register-page-input.is-success input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #f0fbf4 inset !important;
+    box-shadow: 0 0 0 1000px #f0fbf4 inset !important;
+    -webkit-text-fill-color: #21834e !important;
+}
+
+
+
+

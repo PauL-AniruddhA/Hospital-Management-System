@@ -558,6 +558,40 @@ function StatTile({ metric }) {
 //   );
 // }
 
+
+export function DashboardAside() {
+  return (
+    <>
+      {/* Patients */}
+      <div className="attendance-card-v3">
+        <div className="attendance-card-v3__header">
+          Attendance
+        </div>
+
+        <div className="attendance-card-v3__top">
+          <span className="attendance-card-v3__month">{attendanceDatas.month}</span>
+          <span className="attendance-card-v3__percentage">
+            {attendanceDatas.percentage}%
+          </span>
+          <span className="attendance-card-v3__subtext">
+            present, {attendanceDatas.presentDays} of {attendanceDatas.totalDays} days
+          </span>
+        </div>
+
+        <div className="attendance-card-v3__bottom">
+          {attendanceDatas.stats.map((item, index) => (
+            <div className="attendance-card-v3__stat" key={index}>
+              <span className="attendance-card-v3__stat-count">{item.count}</span>
+              <span className="attendance-card-v3__stat-label">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+
 export default function DocDashboard() {
   const [activeId, setActiveId] = useState("hr");
   const hero = allVitals.find((v) => v.id === activeId);
@@ -847,7 +881,7 @@ export default function DocDashboard() {
             <button
               type="button"
               className="queue-card__header"
-              onClick={()=>{}}
+              onClick={() => { }}
             >
               Schedule
             </button>

@@ -30,6 +30,16 @@ function DoctorCard({ doctor }) {
     </div>
   );
 }
+
+export function DocReferralAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">DocReferralAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
 export default function DocReferral () {
   const [location, setLocation] = useState("All Locations");
     const [speciality, setSpeciality] = useState("");

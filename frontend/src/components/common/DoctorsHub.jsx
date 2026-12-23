@@ -219,10 +219,15 @@ function DhAvatar({ doc, className = "" }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  COMPONENT                                                          */
-/* ------------------------------------------------------------------ */
-
+export function DoctorsHubAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">DoctorsHubAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
 export default function DoctorsHub() {
   const [branch, setBranch] = useState(MOCK_BRANCHES[0]);
   const [dept, setDept] = useState(MOCK_DEPARTMENTS[0]);

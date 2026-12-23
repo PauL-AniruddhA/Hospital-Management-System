@@ -1,109 +1,6 @@
 import React, { useState } from 'react'
 import { FileText } from "lucide-react";
-import "../../styles/Components/Common/Salary.css";
-
-
-
-// part : 1
-// const MOCK_PAY_SUMMARY = [
-//   { id: "gross", label: "Monthly Salary", value: "₹1,25,000", sub: "Gross Pay", icon: "card", tone: "green" },
-//   { id: "ded", label: "Total Deductions", value: "₹18,750", sub: "This Month", icon: "hand", tone: "blue" },
-//   { id: "net", label: "Net Pay (Take Home)", value: "₹1,06,250", sub: "This Month", icon: "coins", tone: "purple" },
-//   { id: "date", label: "Payment Date", value: "5th Oct, 2025", sub: "Paid", icon: "calendar", tone: "orange", badge: true },
-// ];
-
-// const MOCK_PAY_EARNINGS = [
-//   { label: "Basic Pay", amount: "₹60,000" },
-//   { label: "House Rent Allowance (HRA)", amount: "₹24,000" },
-//   { label: "Medical Allowance", amount: "₹10,000" },
-//   { label: "Special Allowance", amount: "₹20,000" },
-//   { label: "Other Allowance", amount: "₹11,000" },
-// ];
-
-// const MOCK_PAY_DEDUCTIONS = [
-//   { label: "Provident Fund (PF)", amount: "₹7,500" },
-//   { label: "Professional Tax", amount: "₹2,500" },
-//   { label: "Income Tax (TDS)", amount: "₹8,000" },
-//   { label: "Other Deductions", amount: "₹750" },
-// ];
-
-// const MOCK_PAY_HISTORY = [
-//   { month: "September 2025", gross: "₹1,25,000", ded: "₹18,750", net: "₹1,06,250", date: "05 Oct 2025", status: "Paid" },
-//   { month: "August 2025", gross: "₹1,25,000", ded: "₹18,750", net: "₹1,06,250", date: "05 Sep 2025", status: "Paid" },
-//   { month: "July 2025", gross: "₹1,25,000", ded: "₹18,500", net: "₹1,06,500", date: "05 Aug 2025", status: "Paid" },
-//   { month: "June 2025", gross: "₹1,25,000", ded: "₹18,500", net: "₹1,06,500", date: "05 Jul 2025", status: "Paid" },
-// ];
-
-// const MOCK_PAY_BREAKDOWN = [
-//   { label: "Basic Pay", pct: 48, color: "#2563eb" },
-//   { label: "HRA", pct: 19, color: "#c9a45c" },
-//   { label: "Medical Allowance", pct: 8, color: "#a855f7" },
-//   { label: "Special Allowance", pct: 16, color: "#fb923c" },
-//   { label: "Other Allowance", pct: 9, color: "#cbd5e1" },
-// ];
-
-// const MOCK_PAY_QUICK_ACTIONS = [
-//   { id: "payslip", label: "Download Latest Payslip", icon: "download", tone: "blue" },
-//   { id: "tax", label: "View Tax Documents", icon: "file", tone: "red" },
-//   { id: "form16", label: "Download Form 16", icon: "fileCheck", tone: "green" },
-//   { id: "cert", label: "Salary Certificates", icon: "badge", tone: "purple" },
-// ];
-
-// const MOCK_PAY_DOCS = [
-//   { id: "f16", title: "Form 16 (FY 2024-25)", sub: "Tax document", icon: "file", tone: "blue" },
-//   { id: "sc", title: "Salary Certificate", sub: "Official salary certificate", icon: "fileCheck", tone: "green" },
-//   { id: "inv", title: "Investment Declaration", sub: "Submit for tax benefits", icon: "file", tone: "orange" },
-//   { id: "reimb", title: "Reimbursement Claims", sub: "Medical, transport, etc.", icon: "file", tone: "purple" },
-// ];
-
-// const YEARS = ["2025", "2024", "2023"];
-
-// /* ───────── tiny inline icon set ───────── */
-// const PAY_ICON_PATHS = {
-//   wallet: "M3 7a2 2 0 0 1 2-2h12v3M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2zM16 13h2",
-//   card: "M3 6h18v12H3zM3 10h18M7 15h3",
-//   hand: "M4 14h4l4 2h5a2 2 0 0 0 0-4h-3M8 14v5M12 3v6M9.5 6.5 12 9l2.5-2.5",
-//   coins: "M12 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM4 18h6l3 2h7",
-//   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-//   download: "M12 4v11M7 11l5 5 5-5M5 20h14",
-//   file: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
-//   fileCheck: "M7 3h7l5 5v13H7zM14 3v5h5M10 15l2 2 4-4",
-//   badge: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 14l-2 7 5-3 5 3-2-7",
-//   chevron: "M9 6l6 6-6 6",
-//   down: "M6 9l6 6 6-6",
-// };
-
-// function PAY_Icon({ name, size = 20 }) {
-//   return (
-//     <svg
-//       width={size}
-//       height={size}
-//       viewBox="0 0 24 24"
-//       fill="none"
-//       stroke="currentColor"
-//       strokeWidth="1.7"
-//       strokeLinecap="round"
-//       strokeLinejoin="round"
-//       aria-hidden="true"
-//     >
-//       <path d={ICON_PATHS[name]} />
-//     </svg>
-//   );
-// }
-
-// /* donut gradient built from MOCK_BREAKDOWN */
-// function PAY_buildDonut(items) {
-//   let acc = 0;
-//   const stops = items.map((it) => {
-//     const from = acc;
-//     acc += it.pct;
-//     return `${it.color} ${from}% ${acc}%`;
-//   });
-//   return `conic-gradient(${stops.join(", ")})`;
-// }
-
-
-// Part : 2
+import "../../styles/Components/personal/Salary.css";
 
 const MOCK_FILTERS = {
   years: ["2025", "2024", "2023"],
@@ -156,7 +53,6 @@ const MOCK_QUICK_ACTIONS = [
   { id: "inv", label: "Investment Declaration", icon: "file", tone: "orange" },
 ];
 
-/* gross / net in rupees – chart + table both read from this */
 const MOCK_HISTORY = [
   { month: "September 2025", gross: "₹1,25,000", ded: "₹18,750", net: "₹1,06,250", date: "05 Oct 2025", status: "Paid" },
   { month: "August 2025", gross: "₹1,25,000", ded: "₹18,750", net: "₹1,06,250", date: "05 Sep 2025", status: "Paid" },
@@ -185,7 +81,6 @@ const CHART_TICKS = [
   { label: "0", v: 0 },
 ];
 
-/* ───────── helpers ───────── */
 const inr = (n) => "₹" + n.toLocaleString("en-IN");
 
 function buildDonut(items) {
@@ -240,6 +135,16 @@ function FilterSelect({ label, icon, value, options, onChange }) {
   );
 }
 
+export function SalaryAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">SalaryAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
+
 export default function Salary() {
   const [year, setYear] = useState("2025");
   const [monthFilter, setMonthFilter] = useState("all");
@@ -259,7 +164,6 @@ export default function Salary() {
   return (
     <>
       <div className="pr-page">
-        {/* ── Top banner: filters + header tiles ── */}
         <section className="pr-top">
           <div className="pr-banner">
             <div className="pr-filters">
@@ -280,7 +184,6 @@ export default function Salary() {
           </div>
         </section>
 
-        {/* ── KPI cards ── */}
         <section className="pr-kpis">
           {MOCK_KPIS.map((k) => (
             <article key={k.id} className="pr-kpi">
@@ -303,7 +206,6 @@ export default function Salary() {
         </section>
 
         <section  className="pr-scroll-area">
-          {/* ── Payslip summary + Quick actions ── */}
           <section className="pr-mid">
             <div className="pr-card pr-slip">
               <div className="pr-card-head">
@@ -370,10 +272,7 @@ export default function Salary() {
           </aside> */}
           </section>
 
-          {/* ── Bottom row ── */}
           <section className="pr-bottom">
-
-            {/* Payment history */}
             <section className="pr-card">
               <div className="pr-card-head">
                 <h2 className="pr-card-title">Payment History</h2>
@@ -421,7 +320,6 @@ export default function Salary() {
               </div>
             </section>
 
-            {/* Bank & income */}
             <section className="pr-card">
               <div className="pr-card-head">
                 <h2 className="pr-card-title">Bank &amp; Income Details</h2>

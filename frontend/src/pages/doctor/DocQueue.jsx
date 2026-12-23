@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import "../../styles/Doctor/Doctor-Queue.css"
+import { FileText } from 'lucide-react';
 
 /**
  * OPD Patient Queue — table layout, no page header.
@@ -83,7 +84,16 @@ const samplePatients = [
     status: "Scheduled",
   },
 ];
-// ---------------------------------------------------------------------
+
+export function DocQueueAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">DocQueueAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
 
 export default function DocQueue() {
   // ---- Replace this block with backend data (API response / props / context) ----

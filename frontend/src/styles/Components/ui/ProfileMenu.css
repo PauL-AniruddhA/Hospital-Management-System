@@ -20,10 +20,11 @@
 } */
 
 .compact_profile-avatar {
+  background-color: #42ad4b;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -41,7 +42,8 @@
 }
 
 .compact_profile-role {
-  margin-left: 18px;
+  /* margin-left: 18px; */
+  text-align: center;
   font-size: 12px;
   color: #0b87ec;
   letter-spacing: 0.3px;

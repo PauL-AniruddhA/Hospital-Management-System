@@ -1,13 +1,13 @@
 import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
 import "../../styles/Patient/PatientHome.css";
-import TopBar from '../public/common/Public_TopBar';
-import Public_Navbar from '../public/common/Public_Navbar';
+import TopBar from "../../layouts/Public_Layout/PublicTopBar";
+import Public_Navbar from "../../layouts/Public_Layout/PublicNavbar";
 
 import {
   CalendarDays, FileText, Pill, FlaskConical, Receipt, HeartPulse, Weight, Droplets, Heart, CalendarPlus, UserRoundSearch, MessageCircle, ChevronRight, Stethoscope, ShieldAlert, CreditCard, CircleCheckBig, ShieldCheck, CalendarCheck, MessageSquare, Ticket, MapPin, ChevronDown, CheckCircle2, ArrowRight, IndianRupee, Check, CalendarClock, Video, Download, BellRing, Tablets, GlassWater, Syringe, Droplet, SprayCan, Apple, Dumbbell, Moon, HeartHandshake, ChevronLeft, BadgeCheck, Hospital, UserRound, BedDouble, Activity, Sparkles, Smile, Glasses, Monitor, Eye, Zap, Bone, ClipboardList, Search, LayoutDashboard, Wallet, RefreshCw, Info, ScanLine, Layers3, Building2, DoorClosed, Clock3, Truck, Bell, Percent, Utensils, MoreVertical, FileDown, ShoppingCart, X, SlidersHorizontal, Upload, TestTube, Wind, House, CircleCheck, UsersRound, Target, Plus, ClipboardCheck, ChartNoAxesColumnIncreasing, Gift, HousePlus, Leaf, Salad, Flower2, Brain, Clock, ScanFace, Shield, Umbrella, MoreHorizontal
 } from "lucide-react";
 
-import homeimage from "../../assets/hero-images/Hoispital Image 6.png";
+import homeimage from "../../assets/hero-images/AMS Hospital 1.png";
 import doc1 from "../../assets/home/doc6.png";
 import cc2 from "../../assets/carousel cards/2-eat-healthy-copy.png";
 import cc1 from "../../assets/carousel cards/1-stay-hydrated-copy.png";

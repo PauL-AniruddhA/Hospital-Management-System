@@ -1,0 +1,981 @@
+
+/* =========================================
+   EPHARMA CART - GLASSMORPHISM
+========================================= */
+
+.epharma-cart-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.35s;
+}
+
+.epharma-cart-root.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* OVERLAY */
+
+.epharma-cart-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 32, 59, 0.4);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.epharma-cart-root.is-open .epharma-cart-overlay {
+  opacity: 1;
+}
+
+/* =========================================
+   DRAWER
+========================================= */
+
+.epharma-cart-drawer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(calc(100% - 24px), 420px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 23px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(238, 250, 253, 0.97),
+      rgba(217, 240, 243, 0.94) 55%,
+      rgba(239, 248, 250, 0.97)
+    );
+
+  box-shadow:
+    0 20px 65px rgba(9,35,65,0.23),
+    inset 0 1px 2px rgba(255,255,255,0.9);
+
+  backdrop-filter: blur(24px);
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+.epharma-cart-root.is-open .epharma-cart-drawer {
+  transform: translateX(0);
+}
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+/* .epharma-cart-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.epharma-cart-decoration-circle {
+  position: absolute;
+  top: -115px;
+  right: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(78, 192, 190, 0.17);
+  filter: blur(35px);
+}
+
+.epharma-cart-decoration-glow {
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(105, 195, 157, 0.18);
+  filter: blur(38px);
+} */
+
+/* =========================================
+   HEADER
+========================================= */
+
+
+.epharma-cart-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* height: 100%; */
+  /* min-height: 132px; */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 22px 24px 16px;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 85% 100%,
+      rgba(90, 203, 184, 0.19),
+      transparent 40%
+    ),
+    linear-gradient(
+      115deg,
+      /* #effbfc 0%, */
+      #b9dde0 0%,
+      #e2f5f7 48%,
+      #e7faf6 100%
+    );
+  /* border-bottom: 1px solid rgba(174, 218, 224, 0.35); */
+  border-bottom: 1px solid rgb(95 146 152 / 35%);
+}
+
+
+.epharma-cart-hero-left {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  max-width: 75%;
+}
+
+.epharma-cart-hero-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    #159e94,
+    #08716f
+  );
+  color: #ffffff;
+  box-shadow:
+    0 7px 17px rgba(8, 119, 113, 0.19),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+
+.epharma-cart-hero-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.epharma-cart-hero-content h2 {
+  margin: 0;
+  color: #10264b;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+}
+
+.epharma-cart-hero-subtitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #74849b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.epharma-cart-hero-item-count {
+  color: #087e78;
+  font-weight: 750;
+}
+
+.epharma-cart-hero-separator {
+  color: #71839b;
+  font-weight: 450;
+}
+
+.epharma-cart-hero .epharma-cart-close {
+  position: absolute;
+  z-index: 5;
+
+  top: 50%;
+  right: 17px;
+
+  width: 39px;
+  height: 39px;
+
+  flex: 0 0 39px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  color: #142b4c;
+
+  box-shadow: 0 3px 12px rgba(21, 66, 90, 0.06);
+
+  transform: translateY(-50%);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.epharma-cart-hero .epharma-cart-close:hover {
+  background: #ffffff;
+  color: #087c78;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* @media (max-width: 480px) {
+  .epharma-cart-hero {
+    min-height: 112px;
+    padding: 18px 17px;
+  }
+
+  .epharma-cart-hero-left {
+    gap: 11px;
+    max-width: 78%;
+  }
+
+  .epharma-cart-hero-icon {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    border-radius: 12px;
+  }
+
+  .epharma-cart-hero-content h2 {
+    font-size: 21px;
+  }
+
+  .epharma-cart-hero-subtitle {
+    font-size: 10px;
+  }
+
+  .epharma-cart-hero-art {
+    right: 38px;
+    opacity: 0.65;
+  }
+
+  .epharma-cart-hero-bag {
+    right: 18px;
+    transform: scale(0.8) rotate(7deg);
+    transform-origin: bottom center;
+  }
+
+  .epharma-cart-hero .epharma-cart-close {
+    right: 10px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 350px) {
+  .epharma-cart-hero {
+    min-height: 100px;
+    padding: 14px 12px;
+  }
+
+  .epharma-cart-hero-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .epharma-cart-hero-content h2 {
+    font-size: 19px;
+  }
+
+  .epharma-cart-hero-art {
+    opacity: 0.35;
+  }
+
+  .epharma-cart-hero-subtitle {
+    font-size: 9px;
+  }
+} */
+
+
+
+/* =========================================
+   FREE DELIVERY BANNER
+========================================= */
+
+.epharma-cart-delivery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin: 12px 17px 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 13px;
+  background: rgba(211, 245, 235, 0.7);
+  color: #087c76;
+  box-shadow: 0 4px 13px rgba(27,116,103,0.04);
+  backdrop-filter: blur(12px);
+}
+
+.epharma-cart-delivery-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #087e79;
+}
+
+.epharma-cart-delivery-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.epharma-cart-delivery-content p {
+  margin: 0 0 7px;
+  color: #327d76;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.epharma-cart-delivery-content p b {
+  color: #08746e;
+  font-weight: 800;
+}
+
+.epharma-cart-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(11,117,111,0.16);
+}
+
+.epharma-cart-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#27b99e,#087b78);
+  transition: width 0.35s ease;
+}
+
+/* =========================================
+   PRODUCT CONTENT
+========================================= */
+
+.epharma-cart-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px 16px 12px;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13,124,119,0.2) transparent;
+}
+
+.epharma-cart-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.epharma-cart-content::-webkit-scrollbar-thumb {
+  background: rgba(13,124,119,0.2);
+  border-radius: 10px;
+}
+
+.epharma-cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  list-style: none;
+  margin: 0;
+  padding: 3px 0 8px;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.epharma-cart-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 94px;
+  padding: 11px;
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.57);
+
+  box-shadow:
+    0 4px 15px rgba(35,81,111,0.045),
+    inset 0 1px 1px rgba(255,255,255,0.85);
+
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.epharma-cart-item:hover {
+  background: rgba(255,255,255,0.82);
+  box-shadow: 0 7px 18px rgba(35,81,111,0.07);
+}
+
+/* IMAGE */
+
+.epharma-cart-product-image {
+  width: 61px;
+  height: 61px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  border-radius: 12px;
+  background: rgba(231,246,243,0.85);
+}
+
+.epharma-cart-product-image img {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+}
+
+/* PRODUCT INFO */
+
+.epharma-cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.epharma-cart-item-info h4 {
+  overflow: hidden;
+  margin: 0 22px 3px 0;
+
+  color: #142d50;
+  font-size: 12.5px;
+  font-weight: 750;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.epharma-cart-item-info p {
+  overflow: hidden;
+  margin: 0 0 9px;
+
+  color: #78869d;
+  font-size: 10px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   QUANTITY AND PRICE
+========================================= */
+
+.epharma-cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* QUANTITY */
+
+.epharma-cart-qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 78px;
+  height: 27px;
+  padding: 0 3px;
+
+  border: 1px solid rgba(193,216,225,0.85);
+  border-radius: 30px;
+
+  background: rgba(255,255,255,0.9);
+}
+
+.epharma-cart-qty button {
+  width: 22px;
+  height: 22px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+
+  color: #087c7c;
+  cursor: pointer;
+}
+
+.epharma-cart-qty button:hover:not(:disabled) {
+  background: rgba(12,143,137,0.12);
+}
+
+.epharma-cart-qty button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.epharma-cart-qty span {
+  min-width: 18px;
+  text-align: center;
+  color: #193653;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* PRICE */
+
+.epharma-cart-item-bottom strong {
+  flex-shrink: 0;
+  color: #102b50;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* REMOVE */
+
+.epharma-cart-remove {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+
+  width: 23px;
+  height: 23px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+
+  color: #dc7777;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.epharma-cart-remove:hover {
+  background: rgba(226,85,85,0.11);
+  color: #d83d3d;
+}
+
+/* =========================================
+   FLOATING GLASS FOOTER
+========================================= */
+
+.epharma-cart-footer {
+  display: grid;
+  gap: 10px;
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+
+  margin: 8px 12px 12px;
+  padding: 10px;
+
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: 18px;
+
+  background: rgba(255,255,255,0.68);
+
+  box-shadow:
+    0 8px 25px rgba(27,76,104,0.10),
+    inset 0 1px 2px rgba(255,255,255,0.9);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* FOOTER GRID */
+
+.epharma-cart-footer-content {
+  display: grid;
+  /* grid-template-columns: 0.85fr 1fr 1.25fr; */
+  grid-template-columns: 0.7fr 1.2fr 0.6fr;
+  align-items: center;
+  gap: 7px;
+}
+
+/* SAVINGS AND DELIVERY */
+
+.epharma-cart-saving,
+.epharma-cart-footer-delivery {
+  min-width: 0;
+  min-height: 51px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 5px;
+
+  border-radius: 12px;
+  background: rgba(225,246,236,0.8);
+}
+
+.epharma-cart-footer-delivery {
+  /* background: rgba(226,245,246,0.8); */
+  background: rgb(244 251 251);
+}
+
+.epharma-cart-footer-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #087c80;
+}
+
+.epharma-cart-footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.epharma-cart-footer-info span {
+  color: #597b76;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.epharma-cart-saving strong {
+  color: #07834d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.epharma-cart-footer-delivery strong {
+  color: #087b80;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================
+   PRICE
+========================================= */
+
+
+.epharmacart-totalprice{
+  position: relative;
+  min-width: 0;
+  /* min-height: 51px; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 17px 5px 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  /* background: #caf2e8; */
+  background: #e5f8f0;
+  /* color: #597b76; */
+  cursor: pointer;
+  
+}
+
+.epharmacart-totalprice span {
+  font-size: 9px;
+  font-weight: 600;
+}
+.epharmacart-totalprice strong {
+  color: black;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   CHECKOUT + CLEAR CART
+========================================= */
+
+.epharma-cart-checkout_clear{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  
+}
+
+/* =========================================
+   CLEAR CART
+========================================= */
+.epharma-cart-clear {
+  border : 1px solid #0f928733;
+  padding: 6px 9px;
+  /* background: transparent; */
+  color: #75859b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  min-width: 0;
+  min-height: 51px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 5px 17px 5px 8px;
+  cursor: pointer;
+}
+
+.epharma-cart-clear:hover {
+  color: #d84f4f;
+}
+/* =========================================
+   CHECKOUT + CLEAR CART
+========================================= */
+
+.epharma-cart-checkout {
+  position: relative;
+
+  min-width: 0;
+  min-height: 51px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 17px 5px 8px;
+
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+
+  background: linear-gradient(135deg,#119c8d,#07666b);
+  color: #fff;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 13px rgba(8,111,107,0.19),
+    inset 0 1px 1px rgba(255,255,255,0.2);
+
+  /* transition: all 0.2s ease; */
+}
+
+/* .epharma-cart-checkout > span:first-child {
+  font-size: 10px;
+  font-weight: 700;
+} */
+
+.epharma-cart-checkout span {
+  letter-spacing: .5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.epharma-cart-checkout-arrow {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
+
+.epharma-cart-checkout:hover {
+  /* transform: translateY(-2px); */
+  background: linear-gradient(135deg,#087d76,#064f58);
+  box-shadow: 0 8px 18px rgba(8,111,107,0.25);
+}
+
+/* .epharma-cart-checkout:active {
+  transform: scale(0.98);
+} */
+
+/* FREE DELIVERY HINT */
+
+.epharma-cart-delivery-hint {
+  margin: 8px 2px 0;
+  color: #64817e;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =========================================
+   EMPTY CART
+========================================= */
+
+.epharma-cart-empty {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  text-align: center;
+  color: #74869c;
+}
+
+.epharma-cart-empty-icon {
+  width: 80px;
+  height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: rgba(222,245,240,0.85);
+  color: #128d87;
+}
+
+.epharma-cart-empty h3 {
+  margin: 17px 0 5px;
+  color: #142d50;
+  font-size: 19px;
+}
+
+.epharma-cart-empty p {
+  max-width: 240px;
+  margin: 0 0 20px;
+  color: #78879c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.epharma-cart-empty button {
+  padding: 11px 22px;
+
+  border: 0;
+  border-radius: 11px;
+
+  background: linear-gradient(120deg,#119b8e,#087075);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .epharma-cart-drawer {
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: calc(100% - 16px);
+    border-radius: 20px;
+  }
+
+  .epharma-cart-header {
+    padding: 18px 15px 15px;
+  }
+
+  .epharma-cart-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .epharma-cart-delivery {
+    margin-right: 13px;
+    margin-left: 13px;
+  }
+
+  .epharma-cart-footer {
+    margin: 7px 9px 9px;
+    padding: 8px;
+  }
+
+  .epharma-cart-footer-content {
+    gap: 5px;
+    grid-template-columns: 0.85fr 1fr 1.25fr;
+  }
+}
+
+@media (max-width: 350px) {
+  .epharma-cart-header {
+    padding: 15px 12px;
+  }
+
+  .epharma-cart-item {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .epharma-cart-product-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .epharma-cart-item-info h4 {
+    font-size: 11px;
+  }
+
+  .epharma-cart-item-info p {
+    font-size: 9px;
+  }
+
+  .epharma-cart-item-bottom strong {
+    font-size: 11px;
+  }
+
+  .epharma-cart-footer-content {
+    gap: 4px;
+  }
+
+  .epharma-cart-footer-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .epharma-cart-footer-info span {
+    font-size: 8px;
+  }
+
+  .epharma-cart-saving strong {
+    font-size: 10px;
+  }
+
+  .epharma-cart-checkout {
+    padding-right: 14px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .epharma-cart-root *,
+  .epharma-cart-root *::before,
+  .epharma-cart-root *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

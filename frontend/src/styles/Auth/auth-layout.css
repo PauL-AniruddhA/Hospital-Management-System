@@ -1,0 +1,663 @@
+/* =========================================================
+   AMS HOSPITAL — SHARED AUTHENTICATION LAYOUT
+========================================================= */
+
+.auth-layout {
+    --auth-primary: #0879c5;
+    --auth-primary-dark: #0754a8;
+    --auth-blue: #1769e8;
+    --auth-navy: #102d62;
+    --auth-bg: #f2f7fc;
+    --auth-text: #172b4d;
+    --auth-muted: #75839a;
+    --auth-panel-gradient: linear-gradient(130deg, #061b28 0%, #094c81 48%, #2371dc 100%);
+
+    width: 100%;
+    min-height: 100vh;
+    padding: clamp(20px, 4vh, 42px) 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 5% 8%, rgba(44, 137, 215, 0.11), transparent 30%),
+        radial-gradient(circle at 95% 92%, rgba(30, 103, 200, 0.10), transparent 32%),
+        var(--auth-bg);
+}
+
+/* ---------- Background decorations ---------- */
+
+.auth-bg-shape {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    border: 1px solid rgba(23, 105, 232, 0.13);
+    pointer-events: none;
+}
+
+.auth-bg-shape-one {
+    width: 440px;
+    height: 440px;
+    top: -250px;
+    left: -180px;
+}
+
+.auth-bg-shape-two {
+    width: 560px;
+    height: 560px;
+    right: -250px;
+    bottom: -360px;
+}
+
+/* =========================================================
+   MAIN AUTH CONTAINER
+========================================================= */
+
+.auth-container {
+    width: min(1120px, 100%);
+    height: clamp(600px, 80vh, 740px);
+    min-height: 600px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid rgba(218, 229, 240, 0.9);
+    border-radius: 24px;
+
+    box-shadow:
+        0 30px 80px rgba(29, 72, 125, 0.12),
+        0 5px 18px rgba(29, 72, 125, 0.045);
+}
+
+/* =========================================================
+   FORM AREA
+========================================================= */
+
+.auth-form-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(25px, 4.5%, 52px);
+    background: #ffffff;
+}
+
+.auth-container.signup .auth-form-area {
+    transform: translateX(100%);
+}
+
+.auth-form-content {
+    width: 100%;
+    max-width: 430px;
+    max-height: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #d5e2f3 transparent;
+}
+
+/* ---------- Entrance animations ---------- */
+
+.auth-form-content>* {
+    animation: authEnter 350ms ease both;
+}
+
+.auth-panel-content>* {
+    animation: authEnter 400ms ease both;
+}
+
+@keyframes authEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   BLUE PANEL
+   Animated with left + width. Do not add transform here.
+========================================================= */
+
+.auth-blue-panel {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 5;
+
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: clamp(35px, 5%, 60px);
+    overflow: hidden;
+
+    color: #ffffff;
+    background: var(--auth-panel-gradient);
+
+    transition:
+        left 650ms cubic-bezier(0.76, 0, 0.24, 1),
+        width 650ms cubic-bezier(0.76, 0, 0.24, 1);
+
+    will-change: left, width;
+}
+
+/* Login: panel on right. Signup: panel on left. */
+.auth-container.login .auth-blue-panel {
+    left: 50%;
+}
+
+.auth-container.signup .auth-blue-panel {
+    left: 0;
+}
+
+/* Page transition: panel covers the whole container */
+.auth-container.is-transitioning .auth-blue-panel {
+    left: 0;
+    width: 100%;
+}
+
+/* ---------- Panel content ---------- */
+
+.auth-panel-content {
+    width: 100%;
+    max-width: 420px;
+
+    display: grid;
+    justify-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    /* Reveal text after navigation */
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 250ms ease 100ms,
+        visibility 0s linear 0s;
+}
+
+/* Hide text while the panel covers the container (page transition or auth success) */
+.auth-container.is-transitioning .auth-panel-content,
+.auth-container.is-auth-cover-expanded .auth-panel-content {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 100ms ease,
+        visibility 0s linear 100ms;
+}
+
+/* ---------- Decorative circles ---------- */
+
+.auth-panel-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-panel-circle-one {
+    width: 430px;
+    height: 430px;
+    top: -210px;
+    right: -180px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 0 0 45px rgba(255, 255, 255, 0.025),
+        0 0 0 90px rgba(255, 255, 255, 0.02);
+}
+
+.auth-panel-circle-two {
+    width: 330px;
+    height: 330px;
+    bottom: -210px;
+    left: -150px;
+
+    background: rgba(255, 255, 255, 0.055);
+}
+
+/* ---------- Divider + icon ---------- */
+
+.auth-brand-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(100%, 340px);
+    margin-top: 60px;
+}
+
+.auth-brand-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.auth-brand-divider>span {
+    flex: 1;
+    height: 2px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, transparent, #62dfff);
+}
+
+.auth-brand-divider>span:last-child {
+    background: linear-gradient(90deg, #62dfff, transparent);
+}
+
+.auth-brand-lock {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8ceaff;
+}
+
+/* ---------- Heading ---------- */
+
+.auth-panel-heading {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+.auth-panel-heading p {
+    max-width: 360px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* ---------- Action (switch login / register) ---------- */
+
+.auth-panel-action {
+    display: grid;
+    justify-items: center;
+    margin-top: 120px;
+}
+
+.auth-panel-action p {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+.auth-panel-button {
+    min-height: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 0 22px;
+
+    color: #ffffff;
+    background: linear-gradient(110deg, #0e1570, #f97316);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    transition: transform 200ms ease;
+}
+
+.auth-panel-button:hover:not(:disabled) {
+    transform: translateX(3px);
+}
+
+.auth-panel-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.auth-panel-button:disabled {
+    cursor: not-allowed;
+}
+
+/* ---------- Page footer ---------- */
+
+.auth-layout-footer {
+    margin-top: 25px;
+    color: #8190a6;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .auth-layout {
+        padding: 30px 3%;
+    }
+
+    .auth-container {
+        width: 100%;
+        height: 660px;
+        min-height: 600px;
+    }
+
+    .auth-form-area {
+        padding: 25px;
+    }
+
+    .auth-blue-panel {
+        padding: 30px;
+    }
+
+    .auth-panel-heading p {
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+    .auth-layout {
+        min-height: 100vh;
+        padding: 18px 14px;
+        justify-content: flex-start;
+    }
+
+    .auth-container {
+        height: auto;
+        min-height: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        border-radius: 18px;
+    }
+
+    .auth-form-area,
+    .auth-blue-panel {
+        position: relative;
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        height: auto;
+
+        transform: none !important;
+    }
+
+    .auth-form-area {
+        order: 1;
+        padding: 28px 0;
+    }
+
+    .auth-blue-panel {
+        order: 0;
+
+        min-height: 185px;
+        padding: 23px 25px;
+
+        transition: none;
+    }
+
+    /* Desktop cover animation is disabled on mobile */
+    .auth-container.is-transitioning .auth-blue-panel {
+        left: auto;
+        width: 100%;
+    }
+
+    .auth-panel-heading p {
+        max-width: 290px;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .auth-panel-action {
+        margin-top: 14px;
+    }
+
+    .auth-panel-action p {
+        display: none;
+    }
+
+    .auth-panel-button {
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 10px;
+    }
+
+    .auth-panel-circle-one {
+        width: 250px;
+        height: 250px;
+        top: -150px;
+        right: -100px;
+    }
+
+    .auth-panel-circle-two {
+        width: 180px;
+        height: 180px;
+        bottom: -120px;
+        left: -100px;
+    }
+
+    .auth-form-content {
+        width: 88%;
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .auth-layout-footer {
+        margin-top: 18px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .auth-layout {
+        padding: 14px 10px;
+    }
+
+    .auth-blue-panel {
+        padding: 20px;
+        min-height: 170px;
+    }
+
+    .auth-form-area {
+        padding: 20px 0;
+    }
+}
+
+/* =========================================================
+   AUTH SUCCESS EXPERIENCE
+   After patient login the blue panel expands over the whole
+   container and AuthSuccessHub is shown inside it.
+========================================================= */
+
+.auth-container.is-auth-cover-expanded .auth-blue-panel {
+    left: 0;
+    width: 100%;
+    z-index: 30;
+
+    transition:
+        left 680ms cubic-bezier(0.76, 0, 0.24, 1),
+        width 680ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.auth-container.is-auth-cover-expanded .auth-form-area {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 180ms ease,
+        visibility 0s linear 180ms;
+}
+
+.auth-experience-content {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+
+    overflow: hidden;
+    border-radius: inherit;
+    background: #f5f9fd;
+}
+
+/* The hub is content inside the container, not a separate page. */
+.auth-experience-content .auth-success-hub {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: inherit;
+}
+
+/* Success phase stays on the AMS blue panel; the hub phase turns light. */
+
+/* =========================================
+   CONTINUOUS BACKGROUND TRANSFORMATION
+========================================= */
+
+.auth-experience-content .auth-success-hub {
+    isolation: isolate;
+    background: var(--auth-panel-gradient);
+}
+
+/* Light background layer */
+.auth-experience-content .auth-success-hub::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: #f5f9fd;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reveal light background with navigation */
+.auth-experience-content .auth-hub-hub::before {
+    opacity: 1;
+}
+
+/* Keep the original background underneath */
+.auth-experience-content .auth-hub-hub {
+    background: var(--auth-panel-gradient);
+}
+
+
+.auth-experience-content .auth-hub-success .auth-hub-background {
+    opacity: 0;
+}
+
+.auth-experience-content .auth-hub-success .auth-success-brand,
+.auth-experience-content .auth-hub-success .auth-success-intro h1 {
+    color: #ffffff;
+}
+
+.auth-experience-content .auth-hub-success .auth-success-intro p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.auth-experience-content .auth-hub-success .auth-success-progress {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.auth-experience-content .auth-hub-success .auth-success-progress span {
+    background: #ffffff;
+}
+
+.auth-experience-content .auth-hub-hub {
+    background: #f5f9fd;
+}
+
+@media (max-width: 650px) {
+    .auth-container.is-auth-cover-expanded {
+        min-height: 620px;
+        height: min(760px, calc(100dvh - 72px));
+    }
+
+    .auth-container.is-auth-cover-expanded .auth-blue-panel {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        order: initial;
+
+        transition: width 680ms cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .auth-container.is-auth-cover-expanded .auth-form-area {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-blue-panel,
+    .auth-panel-button,
+    .auth-container.is-auth-cover-expanded .auth-blue-panel,
+    .auth-container.is-auth-cover-expanded .auth-form-area {
+        transition: none !important;
+    }
+
+    .auth-form-content>*,
+    .auth-panel-content>* {
+        animation: none !important;
+    }
+}

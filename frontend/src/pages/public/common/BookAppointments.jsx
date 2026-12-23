@@ -2,12 +2,12 @@ import React from 'react'
 import "../../../styles/Public/book-appointment.css"
 import Department from '../../../pages/public/common/Department';
 import departments from '../../../mock/depertment';
-import PublicLayout from '../../../layouts/PublicLayout';
+import PublicHome from '../../../layouts/Public_Layout/PublicHome';
 import { Stethoscope } from 'lucide-react';
 function BookAppointments(){
     
   return (
-    <PublicLayout>
+    <PublicHome>
      <div className="appointment-page">
 
       <section className="appointment-hero">
@@ -52,7 +52,7 @@ function BookAppointments(){
 
       </section>
     </div>
-    </PublicLayout>
+    </PublicHome>
   );
 }
 

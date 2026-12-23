@@ -1,45 +1,626 @@
-.login-container {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #051835;
-}
 
-.login-box {
-  width: 350px;
-  padding: 30px;
-  background-color: rgb(38, 68, 49);
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+/* ================================================
+   AMS HOSPITAL - LOGIN PAGE
+================================================ */
 
-.login-box h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
+.patient-login-card {
+  width: 100%;
+  max-width: 430px;
 
-.login-box form {
+  position: relative;
+
   display: flex;
   flex-direction: column;
+  align-items: center;
+
+  padding: clamp(20px, 3vw, 34px);
+
+  background: #ffffff;
+
+  border: 1px solid #e5edf6;
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 35px rgba(24, 65, 120, 0.055);
+
+  overflow: hidden;
 }
 
-.login-box input {
-  margin-bottom: 15px;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+
+/* ================================================
+   CARD DECORATION
+================================================ */
+
+.patient-card-decoration {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  top: -110px;
+  right: -90px;
+
+  border-radius: 50%;
+
+  background: rgba(23, 105, 232, 0.045);
+
+  pointer-events: none;
 }
 
-.login-box button {
-  padding: 12px;
+
+/* ================================================
+   HOSPITAL BRANDING
+================================================ */
+
+.patient-card-brand {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+}
+
+.patient-card-logo {
+  width: 53px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 10px;
+}
+
+.patient-card-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.patient-card-brand h2 {
+  margin: 0;
+
+  /* color: #263b59; */
+
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.patient-card-brand h2 span {
+  /* color: #0879c5; */
+  color: #e6ff05;
+}
+
+.patient-card-brand p {
+  margin: 6px 0 0;
+
+  /* color: #8190a5; */
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}
+
+
+.patient-card-brand-line {
+  width: 42px;
+  height: 3px;
+
+  margin-top: 16px;
+
+  background: linear-gradient(
+    90deg,
+    #0879c5,
+    #42b9ec
+  );
+
+  border-radius: 10px;
+}
+
+
+/* ================================================
+   WELCOME SECTION
+================================================ */
+
+.patient-card-welcome {
+  width: 100%;
+
+  margin: 23px 0 22px;
+
+  text-align: center;
+}
+
+.patient-card-welcome h1 {
+  margin: 0;
+
+  color: #1b3150;
+
+  font-size: clamp(23px, 2.5vw, 29px);
+  font-weight: 750;
+  letter-spacing: -0.9px;
+}
+
+.patient-card-welcome h1 span {
+  color: #0879c5;
+}
+
+.patient-card-welcome p {
+  margin: 8px 0 0;
+
+  color: #8492a7;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ================================================
+   LOGIN FORM
+================================================ */
+
+.patient-card-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+
+/* ================================================
+   INPUT WRAPPER
+================================================ */
+
+.patient-input-wrapper {
+  width: 100%;
+  min-height: 49px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 0 14px;
+
+  background: #f9fbfe;
+
+  border: 1px solid #dfe8f2;
+  border-radius: 9px;
+
+  color: #8b9bb0;
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.patient-input-wrapper:focus-within {
+  background: #ffffff;
+
+  border-color: #1683d0;
+
+  box-shadow:
+    0 0 0 3px rgba(22, 131, 208, 0.09);
+}
+
+.patient-input-wrapper > svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  color: #8395ac;
+}
+
+.patient-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+
+  padding: 0;
+
+  background: transparent;
+
   border: none;
-  background-color: #2563eb;
-  color: white;
-  border-radius: 5px;
+  outline: none;
+
+  color: #243b59;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.patient-input-wrapper input::placeholder {
+  color: #a3afbf;
+}
+
+
+/* ================================================
+   PASSWORD TOGGLE
+================================================ */
+
+.patient-password-toggle {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border: none;
+  background: transparent;
+
+  color: #8495a9;
+
+  cursor: pointer;
+
+  transition: color 200ms ease;
+}
+
+.patient-password-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.patient-password-toggle:hover {
+  color: #0879c5;
+}
+
+
+/* ================================================
+   LOGIN OPTIONS
+================================================ */
+
+.patient-login-options {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 0;
+}
+
+.patient-login-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #64748b;
+
+  font-size: 11px;
+
   cursor: pointer;
 }
 
-.login-box button:hover {
-  background-color: #1d4ed8;
+.patient-login-options input {
+  width: 14px;
+  height: 14px;
+
+  margin: 0;
+
+  accent-color: #0879c5;
+
+  cursor: pointer;
+}
+
+.patient-login-options a {
+  color: #0879c5;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.patient-login-options a:hover {
+  color: #0754a6;
+  text-decoration: underline;
+}
+
+
+/* ================================================
+   ERROR MESSAGE
+================================================ */
+
+.patient-login-error {
+  width: 100%;
+
+  padding: 10px 12px;
+
+  color: #bd3030;
+
+  background: #fff3f3;
+
+  border: 1px solid #ffd4d4;
+  border-radius: 8px;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* ================================================
+   LOGIN SUBMIT BUTTON
+================================================ */
+
+.patient-login-submit {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 2px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #1688d5,
+    #0765b7
+  );
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 16px rgba(8, 121, 197, 0.17);
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.patient-login-submit svg {
+  width: 17px;
+  height: 17px;
+}
+
+.patient-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 9px 20px rgba(8, 121, 197, 0.25);
+
+  filter: brightness(1.04);
+}
+
+.patient-login-submit:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.patient-login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ================================================
+   DIVIDER
+================================================ */
+
+.patient-login-divider {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 3px 0;
+
+  color: #a2adbc;
+}
+
+.patient-login-divider span {
+  flex: 1;
+  height: 1px;
+
+  background: #e5ebf2;
+}
+
+.patient-login-divider b {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+/* ================================================
+   GOOGLE LOGIN
+================================================ */
+
+.patient-google-login {
+  width: 100%;
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe7f0;
+  border-radius: 9px;
+
+  color: #40536e;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease;
+}
+
+.patient-google-login svg {
+  width: 18px;
+  height: 18px;
+}
+
+.patient-google-login:hover:not(:disabled) {
+  background: #f6f9fd;
+  border-color: #b9d0e9;
+}
+
+.patient-google-login:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* ================================================
+   SIGNUP NAVIGATION
+================================================ */
+
+.patient-card-signup {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin-top: 5px;
+
+  color: #8190a5;
+
+  font-size: 11px;
+}
+
+.patient-card-signup a {
+  color: #0879c5;
+
+  font-weight: 750;
+
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.patient-card-signup a:hover {
+  color: #0754a6;
+  text-decoration: underline;
+}
+
+
+/* ================================================
+   TABLET RESPONSIVENESS
+================================================ */
+
+@media (max-width: 900px) {
+
+  .patient-login-card {
+    padding: 22px;
+  }
+
+  .patient-card-welcome h1 {
+    font-size: 25px;
+  }
+
+}
+
+
+/* ================================================
+   MOBILE RESPONSIVENESS
+================================================ */
+
+@media (max-width: 650px) {
+
+  .patient-login-card {
+    max-width: 460px;
+
+    padding: 20px 17px;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: visible;
+  }
+
+  .patient-card-logo {
+    width: 46px;
+    height: 50px;
+  }
+
+  .patient-card-brand h2 {
+    font-size: 21px;
+  }
+
+  .patient-card-welcome {
+    margin: 21px 0;
+  }
+
+  .patient-card-form {
+    gap: 14px;
+  }
+
+  .patient-input-wrapper {
+    min-height: 47px;
+  }
+
+}
+
+
+/* ================================================
+   SMALL MOBILE
+================================================ */
+
+@media (max-width: 380px) {
+
+  .patient-login-card {
+    padding: 17px 12px;
+  }
+
+  .patient-card-welcome h1 {
+    font-size: 23px;
+  }
+
+  .patient-login-options label,
+  .patient-login-options a {
+    font-size: 10px;
+  }
+
+}
+
+
+/* ================================================
+   ACCESSIBILITY
+================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .patient-input-wrapper,
+  .patient-password-toggle,
+  .patient-login-submit,
+  .patient-google-login,
+  .patient-card-signup a {
+    transition: none;
+  }
+
 }

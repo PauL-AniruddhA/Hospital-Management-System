@@ -13,17 +13,10 @@ import {
   ArrowUpDown,
   SlidersHorizontal,
   Play,
+  FileText,
 } from "lucide-react";
 import "../../styles/Components/Common/MDT_Meetings.css";
 
-
-/**
- * MeetingsDashboard
- * A fully responsive recreation of the "Meetings" dashboard layout.
- * All visual styling lives in MeetingsDashboard.css — this file is
- * structure and data only.
- */
- 
 const CIRCLE_COLORS = ["#F5A88E", "#F2C879", "#7FB6A8", "#8FA7D9", "#C79FD9"];
  
 function AvatarStack({ count = 4 }) {
@@ -197,6 +190,16 @@ const MEETINGS = [
     time: "02:30 PM",
   },
 ];
+
+export function MDT_MeetingsAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">MDT_MeetingsAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
 
 export default function MDT_Meetings   () {
 const [query, setQuery] = useState("");

@@ -4,19 +4,20 @@ import {
   Heart, Activity, Thermometer, Droplet, Calendar, Stethoscope,
   ArrowRight, MoreVertical, Clock, CheckCircle2, FlaskConical,
   Bell, AlertTriangle, RotateCw, CalendarCheck, Eye, Phone,
-  MessageCircle, VenetianMask, User, IdCard
+  MessageCircle, VenetianMask, User, IdCard,
+  FileText
 } from "lucide-react";
-const STATUS_LABELS = {
-  "in-consultation": "In Consultation",
-  "waiting": "Waiting",
-  "scheduled": "Scheduled",
-  "follow-up": "Follow-up",
-  "completed": "Completed",
-  "high-risk": "High Risk",
-  "lab-pending": "Lab Pending",
-  "review-due": "Review Due",
-};
-const statusLabel = (s) => STATUS_LABELS[s] || s;
+// const STATUS_LABELS = {
+//   "in-consultation": "In Consultation",
+//   "waiting": "Waiting",
+//   "scheduled": "Scheduled",
+//   "follow-up": "Follow-up",
+//   "completed": "Completed",
+//   "high-risk": "High Risk",
+//   "lab-pending": "Lab Pending",
+//   "review-due": "Review Due",
+// };
+// const statusLabel = (s) => STATUS_LABELS[s] || s;
 
 
 const PATIENTS = [
@@ -134,6 +135,16 @@ const PATIENTS = [
   },
 ];
 
+export function PatientRecordsAside() {
+  return (
+    <div className="coming-soon">
+      <FileText size={40} strokeWidth={1.5} />
+      <h2 className="coming-soon__title">PatientRecordsAside</h2>
+      <p className="coming-soon__desc">This section is under construction.</p>
+    </div>
+  );
+}
+
 export default function PatientRecords() {
 
   const gridRef = useRef(null);
@@ -144,20 +155,13 @@ export default function PatientRecords() {
     if (!el) return;
     const GAP = 10;
     const MIN_CARD_WIDTH = 280;
-    const MIN_CARD_HEIGHT = 190; //minimum around 190–210px
+    const MIN_CARD_HEIGHT = 190;
 
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-
-      //  COLUMN CALCULATION
       const columns = Math.max(1,Math.floor((width + GAP) /(MIN_CARD_WIDTH + GAP)));
-
-      //  ROW CALCULATION
       const rows = Math.max(1,Math.floor((height + GAP) /(MIN_CARD_HEIGHT + GAP)));
-
-      //  ACTUAL ROW HEIGHT
       const rowHeight =(height -GAP * (rows - 1)) / rows;
-      
       setGridSize({columns,rows,rowHeight});
 
     });

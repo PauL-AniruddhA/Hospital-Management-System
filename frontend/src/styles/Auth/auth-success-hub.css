@@ -1,0 +1,1220 @@
+/* =========================================
+   AMS AUTH SUCCESS + NAVIGATION HUB
+   PREMIUM LIGHT THEME
+========================================= */
+
+.auth-success-hub {
+    --hub-primary: #0879c5;
+    --hub-primary-dark: #075c9f;
+    --hub-heading: #172b42;
+    --hub-muted: #78899d;
+    --hub-blue-soft: #eaf5fc;
+
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #f5f9fd;
+    color: var(--hub-heading);
+    font-family: inherit;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.auth-hub-background {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+
+    background:
+        radial-gradient(circle at 50% 48%,
+            rgba(8, 121, 197, 0.09),
+            transparent 34%),
+        linear-gradient(145deg,
+            #f9fcff,
+            #eef6fc);
+}
+
+.auth-hub-decoration {
+    position: absolute;
+    z-index: -2;
+
+    border: 1px solid rgba(8, 121, 197, 0.10);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.auth-hub-decoration-one {
+    width: 520px;
+    height: 520px;
+
+    top: -340px;
+    left: -180px;
+}
+
+.auth-hub-decoration-two {
+    width: 650px;
+    height: 650px;
+
+    right: -400px;
+    bottom: -440px;
+}
+
+
+/* =========================================
+   SUCCESS INTRO
+========================================= */
+
+.auth-success-intro {
+    position: absolute;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    animation:authSuccessEnter 650ms cubic-bezier(.22, 1, .36, 1) both;
+
+    will-change: opacity, transform;
+}
+
+.auth-success-check {
+    width: 88px;
+    height: 88px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    background: linear-gradient(145deg,
+            #1694d9,
+            #0870b9);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 12px 35px rgba(8, 121, 197, 0.20),
+        0 0 0 10px rgba(8, 121, 197, 0.06);
+
+    animation:
+        authCheckPop 750ms cubic-bezier(.2, .9, .3, 1.15) 100ms both;
+}
+
+.auth-success-brand {
+    margin-bottom: 12px;
+
+    color: var(--hub-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.auth-success-intro h1 {
+    margin: 0;
+
+    color: var(--hub-heading);
+
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.auth-success-intro p {
+    margin: 12px 0 25px;
+
+    color: var(--hub-muted);
+
+    font-size: 13px;
+}
+
+.auth-success-progress {
+    width: 145px;
+    height: 3px;
+
+    overflow: hidden;
+
+    background: #dceaf5;
+    border-radius: 10px;
+}
+
+.auth-success-progress span {
+    display: block;
+
+    width: 40%;
+    height: 100%;
+
+    background: var(--hub-primary);
+    border-radius: inherit;
+
+    animation: authProgress 1.2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   HUB CONTENT
+========================================= */
+
+.auth-hub-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(1120px, 94%);
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 0 65px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HUB HEADING
+========================================= */
+
+.auth-hub-heading {
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.auth-hub-heading>span {
+    color: var(--hub-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+}
+
+.auth-hub-heading h1 {
+    margin: 12px 0;
+
+    color: var(--hub-heading);
+
+    font-size: clamp(28px, 3.5vw, 39px);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+}
+
+.auth-hub-heading h1 strong {
+    color: var(--hub-primary);
+}
+
+.auth-hub-heading p {
+    margin: 0;
+
+    color: var(--hub-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   HUB STAGE
+========================================= */
+
+.auth-hub-stage {
+    position: relative;
+
+    width: min(760px, 100%);
+    height: 440px;
+
+    display: grid;
+    place-items: center;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   ORBITS
+========================================= */
+
+.auth-hub-orbit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border: 1px solid rgba(8, 121, 197, 0.11);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.auth-hub-orbit-one {
+    width: 290px;
+    height: 290px;
+}
+
+.auth-hub-orbit-two {
+    width: 390px;
+    height: 390px;
+
+    border-style: dashed;
+    opacity: 0;
+}
+
+
+/* =========================================
+   CONNECTORS
+========================================= */
+
+.auth-hub-connector {
+    position: absolute;
+    z-index: -1;
+
+    opacity: 0;
+}
+
+.auth-hub-connector-top,
+.auth-hub-connector-bottom {
+    width: 1px;
+    height: 85px;
+
+    left: 50%;
+
+    background: linear-gradient(to bottom,
+            transparent,
+            rgba(8, 121, 197, 0.35),
+            transparent);
+}
+
+.auth-hub-connector-top {
+    top: 8%;
+}
+
+.auth-hub-connector-bottom {
+    bottom: 8%;
+}
+
+.auth-hub-connector-left,
+.auth-hub-connector-right {
+    width: 100px;
+    height: 1px;
+
+    top: 50%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(8, 121, 197, 0.30),
+            transparent);
+}
+
+.auth-hub-connector-left {
+    left: 12%;
+}
+
+.auth-hub-connector-right {
+    right: 12%;
+}
+
+
+/* =========================================
+   CENTRAL AMS IDENTITY
+========================================= */
+
+.auth-hub-center {
+    position: absolute;
+    z-index: 3;
+
+    width: 180px;
+    height: 180px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #d9eaf6;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    box-shadow:
+        0 15px 45px rgba(24, 83, 132, 0.10),
+        0 0 0 12px rgba(8, 121, 197, 0.035);
+
+    opacity: 0;
+
+    transform: scale(.72);
+
+    will-change: transform, opacity;
+}
+
+.auth-hub-center-glow {
+    position: absolute;
+    inset: -10px;
+
+    border: 1px solid rgba(8, 121, 197, 0.15);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.auth-hub-logo {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 5px;
+
+    color: #ffffff;
+
+    background: linear-gradient(145deg,
+            #168bd0,
+            #075c9f);
+
+    border-radius: 20px;
+
+    box-shadow: 0 7px 18px rgba(8, 121, 197, 0.20);
+}
+
+.auth-hub-center>span {
+    color: var(--hub-heading);
+
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.auth-hub-center small {
+    margin-top: 3px;
+
+    color: var(--hub-muted);
+
+    font-size: 7px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+}
+
+
+/* =========================================
+   DESTINATION CARDS
+========================================= */
+
+.auth-hub-card {
+    position: absolute;
+    z-index: 4;
+
+    width: 245px;
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    background: #ffffff;
+
+    border: 1px solid #e1edf6;
+    border-radius: 17px;
+
+    box-shadow: 0 9px 25px rgba(28, 72, 112, 0.055);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+
+    transition:
+        box-shadow 300ms ease,
+        border-color 300ms ease,
+        background-color 300ms ease;
+}
+
+.auth-hub-card:disabled {
+    cursor: default;
+}
+
+
+/* Card positions */
+
+.auth-hub-card-top {
+    top: 0;
+    left: 50%;
+
+    transform: translate(-50%, 28px) scale(.94);
+}
+
+.auth-hub-card-right {
+    right: 0;
+    top: 50%;
+
+    transform: translate(35px, -50%) scale(.94);
+}
+
+.auth-hub-card-bottom {
+    bottom: 0;
+    left: 50%;
+
+    transform: translate(-50%, -28px) scale(.94);
+}
+
+.auth-hub-card-left {
+    left: 0;
+    top: 50%;
+
+    transform: translate(-35px, -50%) scale(.94);
+}
+
+
+/* Card icon */
+
+.auth-hub-card-icon {
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: var(--hub-primary);
+    background: var(--hub-blue-soft);
+
+    border-radius: 13px;
+
+    transition:
+        background 300ms ease,
+        color 300ms ease,
+        transform 300ms ease;
+}
+
+
+/* Card information */
+
+.auth-hub-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.auth-hub-card-info h3 {
+    margin: 0;
+
+    color: var(--hub-heading);
+
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.auth-hub-card-info p {
+    margin: 5px 0 0;
+
+    color: var(--hub-muted);
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+
+/* Card arrow */
+
+.auth-hub-card-arrow {
+    flex-shrink: 0;
+
+    color: #9aafc1;
+
+    transition:
+        transform 300ms ease,
+        color 300ms ease;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.auth-hub-card:hover:not(:disabled) {
+    border-color: #a9d6f0;
+
+    box-shadow: 0 14px 32px rgba(8, 121, 197, 0.12);
+}
+
+.auth-hub-card:hover .auth-hub-card-icon {
+    color: #ffffff;
+    background: var(--hub-primary);
+
+    transform: scale(1.05);
+}
+
+.auth-hub-card:hover .auth-hub-card-arrow {
+    color: var(--hub-primary);
+
+    transform: translate(3px, -3px);
+}
+
+
+
+/* =========================================
+   CONTINUOUS SUCCESS -> HUB TRANSITION
+========================================= */
+
+.auth-hub-success .auth-success-intro {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Success exits while the navigation enters. */
+.auth-hub-hub .auth-success-intro {
+    animation: authSuccessExit 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+
+    pointer-events: none;
+}
+
+/* Hub becomes visible at the same moment. */
+.auth-hub-hub .auth-hub-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    animation: authHubReveal 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Heading */
+.auth-hub-hub .auth-hub-heading {
+    animation: authHeadingReveal 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Central identity */
+.auth-hub-hub .auth-hub-center {
+    animation: authCenterReveal 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Orbits */
+.auth-hub-hub .auth-hub-orbit-one,
+.auth-hub-hub .auth-hub-orbit-two {
+    animation: authOrbitReveal 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Connectors */
+.auth-hub-hub .auth-hub-connector {
+    animation: authConnectorReveal 900ms
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Navigation cards */
+.auth-hub-hub .auth-hub-card {
+    pointer-events: auto;
+
+    animation-duration: 900ms;
+    animation-timing-function:
+        cubic-bezier(.22, 1, .36, 1);
+
+    animation-delay: 0ms;
+    animation-fill-mode: both;
+}
+
+.auth-hub-hub .auth-hub-card-top {
+    animation-name: authCardTopReveal;
+}
+
+.auth-hub-hub .auth-hub-card-right {
+    animation-name: authCardRightReveal;
+}
+
+.auth-hub-hub .auth-hub-card-bottom {
+    animation-name: authCardBottomReveal;
+}
+
+.auth-hub-hub .auth-hub-card-left {
+    animation-name: authCardLeftReveal;
+}
+
+/* =========================================
+   PHASE 2: SELECTED CARD TRANSITION
+========================================= */
+
+.auth-hub-transition .auth-success-intro {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+}
+
+
+/* Fade out heading */
+
+.auth-hub-transition .auth-hub-heading {
+    opacity: 0;
+
+    transform: translateY(-15px);
+
+    transition:
+        opacity 350ms ease,
+        transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* Fade out central identity */
+
+.auth-hub-transition .auth-hub-center {
+    opacity: 0;
+
+    transform: scale(.86);
+
+    transition:
+        opacity 350ms ease,
+        transform 450ms ease;
+}
+
+
+/* Fade out orbits */
+
+.auth-hub-transition .auth-hub-orbit,
+.auth-hub-transition .auth-hub-connector {
+    opacity: 0;
+
+    transition: opacity 350ms ease;
+}
+
+
+/* Disable other cards */
+
+.auth-hub-transition .auth-hub-card {
+    pointer-events: none;
+}
+
+
+/* Non-selected cards */
+
+.auth-hub-transition .auth-hub-card.is-muted {
+    opacity: 0 !important;
+
+    transform: scale(.82);
+
+    transition:
+        opacity 350ms ease,
+        transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* Selected original card */
+
+.auth-hub-transition .auth-hub-card.is-selected {
+    opacity: 0 !important;
+    transition: opacity 200ms ease;
+}
+
+
+/* =========================================
+   FLOATING SELECTED CARD
+========================================= */
+
+.auth-hub-selected-transition-card {
+    position: fixed;
+    z-index: 2400;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px;
+
+    overflow: hidden;
+
+    color: var(--hub-heading);
+
+    background: rgba(255, 255, 255, .98);
+
+    border: 1px solid rgba(8, 121, 197, .28);
+    border-radius: 17px;
+
+    box-shadow:
+        0 18px 55px rgba(8, 75, 125, .20),
+        0 0 0 8px rgba(8, 121, 197, .055);
+
+    pointer-events: none;
+
+    will-change:
+        left,
+        top,
+        width,
+        height,
+        border-radius,
+        background-color;
+}
+
+
+/* Transition icon */
+
+.auth-transition-icon {
+    position: absolute;
+
+    left: 18px;
+    top: 50%;
+
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    color: #ffffff;
+
+    background: linear-gradient(145deg,
+            #168bd0,
+            #075c9f);
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 22px rgba(8, 121, 197, .22);
+
+    transform: translateY(-50%);
+
+    will-change:
+        left,
+        top,
+        width,
+        height,
+        transform;
+}
+
+
+/* Transition text */
+
+.auth-transition-info {
+    margin-left: 72px;
+
+    white-space: nowrap;
+
+    will-change: opacity, transform;
+}
+
+.auth-transition-info h3 {
+    margin: 0;
+
+    color: #172b42;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.auth-transition-info p {
+    margin: 5px 0 0;
+
+    color: #78899d;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+
+/* Success intro */
+
+@keyframes authSuccessEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Success icon */
+
+@keyframes authCheckPop {
+    0% {
+        opacity: 0;
+        transform: scale(.55);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.09);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Success exit */
+
+
+@keyframes authSuccessExit {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-12px) scale(.985);
+    }
+}
+
+
+/* Hub reveal */
+
+@keyframes authHubReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Heading reveal */
+
+@keyframes authHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Centre reveal */
+
+@keyframes authCenterReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.72);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Orbit reveal */
+
+@keyframes authOrbitReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.85);
+    }
+
+    to {
+        opacity: .65;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+/* Connector reveal */
+
+@keyframes authConnectorReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: .8;
+    }
+}
+
+
+/* Card: top */
+
+@keyframes authCardTopReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 28px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+
+/* Card: right */
+
+@keyframes authCardRightReveal {
+    from {
+        opacity: 0;
+        transform: translate(35px, -50%) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%) scale(1);
+    }
+}
+
+
+/* Card: bottom */
+
+@keyframes authCardBottomReveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -28px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+
+/* Card: left */
+
+@keyframes authCardLeftReveal {
+    from {
+        opacity: 0;
+        transform: translate(-35px, -50%) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%) scale(1);
+    }
+}
+
+
+/* Progress */
+
+@keyframes authProgress {
+    from {
+        transform: translateX(-120%);
+    }
+
+    to {
+        transform: translateX(370%);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 760px) {
+
+    .auth-hub-content {
+        justify-content: flex-start;
+
+        padding-top: 65px;
+        padding-bottom: 30px;
+    }
+
+    .auth-hub-stage {
+        width: 100%;
+        height: 450px;
+
+        margin-top: 20px;
+    }
+
+    .auth-hub-center {
+        width: 135px;
+        height: 135px;
+    }
+
+    .auth-hub-logo {
+        width: 48px;
+        height: 48px;
+
+        border-radius: 15px;
+    }
+
+    .auth-hub-logo svg {
+        width: 32px;
+    }
+
+    .auth-hub-center>span {
+        font-size: 17px;
+    }
+
+    .auth-hub-center small {
+        font-size: 6px;
+    }
+
+    .auth-hub-orbit-one {
+        width: 210px;
+        height: 210px;
+    }
+
+    .auth-hub-orbit-two {
+        width: 290px;
+        height: 290px;
+    }
+
+    .auth-hub-card {
+        width: 205px;
+        min-height: 80px;
+
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .auth-hub-card-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-hub-card-info h3 {
+        font-size: 11px;
+    }
+
+    .auth-hub-card-info p {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .auth-hub-heading h1 {
+        font-size: 27px;
+    }
+
+    .auth-hub-heading p {
+        max-width: 300px;
+
+        font-size: 11px;
+    }
+
+    .auth-hub-stage {
+        height: 420px;
+    }
+
+    .auth-hub-card {
+        width: 170px;
+        min-height: 75px;
+
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .auth-hub-card-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .auth-hub-card-icon svg {
+        width: 19px;
+    }
+
+    .auth-hub-card-arrow {
+        width: 14px;
+    }
+
+    .auth-hub-card-info h3 {
+        font-size: 10px;
+    }
+
+    .auth-hub-card-info p {
+        font-size: 8px;
+    }
+
+    .auth-hub-selected-transition-card {
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-success-intro,
+    .auth-success-check,
+    .auth-hub-content,
+    .auth-hub-heading,
+    .auth-hub-center,
+    .auth-hub-orbit,
+    .auth-hub-connector,
+    .auth-hub-card {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .auth-hub-selected-transition-card {
+        display: none;
+    }
+
+    .auth-hub-success-exit .auth-success-intro {
+        animation: none !important;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+
+}

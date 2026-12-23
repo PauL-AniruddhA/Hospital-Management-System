@@ -58,8 +58,8 @@ body {
       Layout
   ========================*/
 
-  --topbar-height: calc(38px * var(--scale));
-  --navbar-height: calc(57px * var(--scale));  /* used by public and public patient */
+  --topbar-height: calc(44px * var(--scale));
+  --navbar-height: calc(65px * var(--scale));  /* used by public and public patient */
 
   --portal-width:min(92vw,1700px);
   --patient-overlap:clamp(35px,4vw,60px);
@@ -168,7 +168,7 @@ body {
   --success: #22a06b;
 
 /* Hospital Logo Defaults */
-  --logo-background: rgb(237 249 241);
+  /* --logo-background: rgb(237 249 241); */
   --logo-icon-background: #e8f0ff;
   --logo-primary: #2563eb;
   --logo-text: #1e3a8a;

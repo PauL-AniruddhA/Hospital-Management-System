@@ -1,8 +1,3 @@
-/* ===== OPD Patient Queue — table redesign, no page header ===== */
-/* Icons use Tabler Icons webfont. Add this to your index.html <head>:
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-*/
-
 .opd-card {
   --opd-radius: 10px;
   --opd-border: #e5e9f2;
