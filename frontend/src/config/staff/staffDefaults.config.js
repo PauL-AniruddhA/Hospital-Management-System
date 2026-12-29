@@ -8,6 +8,10 @@ export const STAFF_DEFAULT_CONFIG = {
     actions: [],
   },
   modals: {},
+  workspaceSwitcher: {
+    enabled: false,
+    workspaces: [],
+  },
   theme: {
     colors: {
       primary: "#2563eb",

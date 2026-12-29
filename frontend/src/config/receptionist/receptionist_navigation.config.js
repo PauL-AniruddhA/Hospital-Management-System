@@ -9,7 +9,6 @@ export const RECEPTIONIST_NAVIGATION = [
   {
     id: "overview", label: "Overview", defaultTab: "dashboard",
     title: "OVERVIEW", theme: "blue",
-
   },
   {
     id: "care", label: "Clinical", defaultTab: "workspace",

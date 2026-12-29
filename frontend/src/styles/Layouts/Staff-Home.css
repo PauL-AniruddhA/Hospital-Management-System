@@ -1,6 +1,3 @@
-
-
-/* Shared entity layout. Existing workspace-page styles can remain separate. */
 .staff-home {
   --staff-primary: #2563eb;
   --staff-background: #330233;
@@ -41,7 +38,6 @@
 /* ============================================================
    01. TOPBAR
 ============================================================ */
-
 .staff-topbar {
   grid-area: staff_topbar;
   width: 100%;
@@ -49,12 +45,27 @@
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: var(--staff-sidebar-width) minmax(0, 1fr) var(--staff-aside-width);
+  grid-template-columns: var(--staff-brand-width) minmax(0, 1fr) var(--staff-aside-width);
   grid-template-areas: "staff-logo staff_topbar-nav staff-profile";
+
+  /* grid-template-columns: var(--staff-sidebar-width) minmax(0, auto) minmax(0, 1fr)  var(--staff-aside-width);
+  grid-template-areas:"staff-logo workspace_switch staff_topbar-nav   staff-profile"; */
+  align-items: center;
+  gap: 12px;
   background: var(--staff-topbar-background);
   position: relative;
   z-index: 30;
   box-sizing: border-box;
+}
+
+/* Without workspace switcher */
+.staff-topbar.no-workspace-switcher {
+  --staff-brand-width: var(--staff-sidebar-width);
+}
+
+/* With workspace switcher */
+.staff-topbar.has-workspace-switcher {
+  --staff-brand-width: minmax(200px, 350px);
 }
 
 .staff_logo {
@@ -64,27 +75,47 @@
   position: sticky;
   top: 0;
   border-radius: 20px;
-  margin: 10px 0px 10px 10px;
-  background: linear-gradient(180deg, #dcdcdc 0%, #b0f3ca 100%);
+  margin: 10px 30px 10px 10px;
+  /* background: linear-gradient(180deg, #dcdcdc 0%, #b0f3ca 100%); */
+
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+
+  /* min-width: 0;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  position: relative;
+  background: transparent;
+  border-radius: 0; */
 
 }
 
 .staff_topbar__navigation {
   min-width: 0;
   min-height: 0;
-  grid-area: staff_topbar-nav;
-  position: sticky;
-  top: 0;
-  z-index: 22;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-areas: "topbar_nav topbar_nav  topbar_nav topbar_icon";
-  align-items: center;
-  justify-content: space-around;
-  gap: 16px;
-  padding: 15px 20px;
 
+  grid-area: staff_topbar-nav;
+
+  position: relative;
+  z-index: 22;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "topbar_nav topbar_icon ";
+
+  align-items: center;
+  gap: 12px;
+  /* gap: 70px; */
+
+  padding: 15px 12px;
+  box-sizing: border-box;
 }
+
 .staff_topbar-popup-backdrop {
   position: fixed;
   inset: 0;
@@ -121,9 +152,9 @@
   text-decoration: none;
   white-space: nowrap;
   transition:
-  background-color 180ms ease,
-  color 180ms ease,
-  box-shadow 180ms ease;
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .staff_nav-header__item:hover {
@@ -192,8 +223,6 @@
   border: 2px solid #ffffff;
 }
 
-
-
 .staff_topbar__actions {
   grid-area: staff-profile;
   min-width: 0;
@@ -207,6 +236,337 @@
   gap: 15px;
   flex-shrink: 0;
   justify-content: space-evenly;
+}
+
+.staff-brand-section {
+  grid-area: staff-logo;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 72px;
+  margin: 5px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 21px;
+  background: linear-gradient(110deg, #0878bd, #0562a8 55%, #034781);
+
+  /* background: linear-gradient(180deg, #dcdcdc 0%, #b0f3ca 100%); */
+}
+
+/* .staff-brand-divider {
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 45px;
+  pointer-events: none;
+
+}
+
+.staff-brand-divider svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+} */
+
+/* =========================================
+WITHOUT WORKSPACE
+========================================= */
+.staff-brand-section--has-workspace {
+  --s: 40px; /* S width */
+  --gap: 8px; /* middle gap */
+  background: none;
+  padding: 0;
+  align-items: stretch;
+}
+
+/* .staff-brand-section--no-workspace .staff_logo {
+  display: flex;
+  position: sticky;
+  top: 0;
+  border-radius: 20px;
+  margin: 10px 10px 10px 10px;
+  justify-content: center;
+} */
+
+.staff-brand-section--no-workspace .staff-workspace-switcher {
+  display: none;
+}
+
+/* =========================================
+   WITH WORKSPACE
+========================================= */
+
+.staff-brand-section--has-workspace .staff_logo {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px 0 0 20px;
+  clip-path: shape(from 0 0,
+      hline to 100%,
+      curve to calc(100% - var(--s) * .5) 50% with calc(100% - var(--s) * .3) 0% / calc(100% - var(--s) * .38) 19%,
+      curve to calc(100% - var(--s)) 100% with calc(100% - var(--s) * .62) 81% / calc(100% - var(--s) * .7) 100%,
+      hline to 0,
+      close);
+}
+
+.staff-brand-section--has-workspace .staff-logo__layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  background: var(--brand-background);
+}
+
+.staff-brand-section--has-workspace .staff-workspace-switcher {
+  margin-left: calc(var(--gap) - var(--s));
+    position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 7px;
+  box-sizing: border-box;
+  /* background: #e49a70; */
+  /* background: transparent; */
+  background: var(--brand-background);
+  border: none;
+  box-shadow: none;
+  padding: 0 14px 0 var(--s);
+  border-radius: 0 20px 20px 0;
+  clip-path: shape(from var(--s) 0,
+      hline to 100%,
+      vline to 100%,
+      hline to 0,
+      curve to calc(var(--s) * .5) 50% with calc(var(--s) * .3) 100% / calc(var(--s) * .38) 81%,
+      curve to var(--s) 0 with calc(var(--s) * .62) 19% / calc(var(--s) * .7) 0%,
+      close);
+}
+
+
+/* .staff-brand-section--has-workspace .staff-workspace-switcher::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0 20px 20px 0;
+  background: var(--brand-background);
+  clip-path: shape(from var(--s) 0,
+      hline to 100%,
+      vline to 100%,
+      hline to 0,
+      curve to calc(var(--s) * .5) 50% with calc(var(--s) * .3) 100% / calc(var(--s) * .38) 81%,
+      curve to var(--s) 0 with calc(var(--s) * .62) 19% / calc(var(--s) * .7) 0%,
+      close);
+} */
+@property --brand-reveal-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+/* New workspace brand layer */
+.staff-brand-section--has-workspace .staff-logo__layer--reveal {
+  z-index: 2;
+  --brand-reveal-x: 100%;
+  clip-path: shape(from var(--brand-reveal-x) 0,
+      hline to 100%,
+      vline to 100%,
+      hline to var(--brand-reveal-x),
+      curve to calc(var(--brand-reveal-x) - 24px) 50% with var(--brand-reveal-x) 78% / calc(var(--brand-reveal-x) - 24px) 68%,
+      curve to var(--brand-reveal-x) 0 with calc(var(--brand-reveal-x) - 24px) 32% / var(--brand-reveal-x) 22%,
+      close);
+
+  animation: staff-brand-s-wave 920ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* S-shaped reveal travels across the logo */
+@keyframes staff-brand-s-wave {
+  from {
+    --brand-reveal-x: 100%;
+  }
+
+  to {
+    --brand-reveal-x: 0%;
+  }
+}
+
+/*===================================
+     WORKSPACE SWITCHER ANIMATION 
+ ==================================== */
+
+ @property --switch-reveal-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.staff-workspace-switcher__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--brand-background);
+  pointer-events: none;
+}
+
+.staff-workspace-switcher__bg--reveal {
+  clip-path: shape(
+    from 0 0,
+    hline to var(--switch-reveal-x),
+    curve to calc(var(--switch-reveal-x) - var(--s) * .5) 50%
+      with calc(var(--switch-reveal-x) - var(--s) * .3) 0%
+      / calc(var(--switch-reveal-x) - var(--s) * .38) 19%,
+    curve to calc(var(--switch-reveal-x) - var(--s)) 100%
+      with calc(var(--switch-reveal-x) - var(--s) * .62) 81%
+      / calc(var(--switch-reveal-x) - var(--s) * .7) 100%,
+    hline to 0,
+    close
+  );
+
+  animation: staff-switch-s-wave 920ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes staff-switch-s-wave {
+  from { --switch-reveal-x: 0%; }
+  to   { --switch-reveal-x: calc(100% + var(--s)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-workspace-switcher__bg--reveal {
+    animation-duration: 1ms;
+  }
+}
+
+/* WORKSPACE SECTION */
+
+/* .staff-workspace-switcher {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 7px;
+  box-sizing: border-box;
+  background: #1769e0;
+  border: none;
+  box-shadow: none;
+} */
+
+.staff-workspace-switcher__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+
+}
+
+.staff-workspace-switcher__heading::before,
+.staff-workspace-switcher__heading::after {
+  content: "";
+  width: 25px;
+  height: 1px;
+  margin: 0 7px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.staff-workspace-switcher__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  position: relative;
+}
+
+.staff-workspace-switcher__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  color: #075da7;
+  background-color: rgb(0, 255, 0);
+  border-radius: 10px;
+  border: 1px solid rgba(88, 151, 233, 0.9);
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.staff-workspace-switcher__option.is-active {
+  background: #ffffff;
+  border-radius: 50px;
+}
+
+.staff-workspace-switcher__option:not(.is-active):hover {
+  transform: translateY(-2px);
+}
+
+.staff-workspace-switcher__option.is-active:hover {
+  transform: translateY(-1px);
+}
+
+.staff-workspace-switcher__separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  flex: 0 0 20px;
+}
+
+.staff-workspace-switcher__tooltip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 13px);
+  transform: translate(-50%, -5px);
+  width: max-content;
+  max-width: 190px;
+  padding: 8px 12px;
+  color: #16436c;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.15);
+  transition: 180ms ease;
+  z-index: 100;
+}
+
+.staff-workspace-switcher__option:hover .staff-workspace-switcher__tooltip,
+.staff-workspace-switcher__option:focus-visible .staff-workspace-switcher__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.staff-workspace-switcher__option:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 
@@ -895,7 +1255,7 @@
 
 /* Individual workspace page */
 
-.staff_workspace > * {
+.staff_workspace>* {
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -907,7 +1267,7 @@
   -ms-overflow-style: none;
 }
 
-.staff_workspace > *::-webkit-scrollbar {
+.staff_workspace>*::-webkit-scrollbar {
   display: none;
 }
 
@@ -1097,11 +1457,24 @@
 
   .staff-home {
     --staff-sidebar-width: 190px;
-    --staff-aside-width: 240px;
+    --staff-aside-width: 140px;
   }
 
   .staff-main {
     padding: 8px 12px 12px;
+  }
+
+  .staff-topbar {
+    grid-template-columns:
+      minmax(390px, 450px) minmax(0, 1fr) 180px;
+  }
+
+  .staff-workspace-switcher {
+    flex-basis: 175px;
+  }
+
+  .staff-brand-section::after {
+    left: 59%;
   }
 
 }
@@ -1110,8 +1483,7 @@
 
   .staff-home.staff-home--aside {
     grid-template-columns:
-      var(--staff-sidebar-width)
-      minmax(0, 1fr);
+      var(--staff-sidebar-width) minmax(0, 1fr);
 
     grid-template-areas:
       "topbar topbar"
@@ -1132,6 +1504,41 @@
       "workspace";
   }
 
+  .staff-brand-section--has-workspace {
+    gap: 7px;
+  }
+
+  .staff-brand-section--has-workspace .staff-workspace-switcher {
+    flex-basis: 150px;
+  }
+
+  .staff-home {
+    --staff-topbar-height: 76px;
+  }
+
+  .staff-topbar {
+    grid-template-columns:
+      minmax(340px, 1fr) minmax(0, 1fr) 100px;
+  }
+
+  .staff-brand-section {
+    height: 66px;
+    padding-left: 12px;
+  }
+
+  .staff-workspace-switcher {
+    flex-basis: 150px;
+  }
+
+  .staff-workspace-switcher__option {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .staff-brand-section::after {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1142,8 +1549,7 @@
 
   .staff-home.staff-home--sidebar {
     grid-template-columns:
-      var(--staff-sidebar-width)
-      minmax(0, 1fr);
+      var(--staff-sidebar-width) minmax(0, 1fr);
 
     grid-template-areas:
       "topbar topbar"
@@ -1191,6 +1597,7 @@
   }
 
 }
+
 
 
 
@@ -1343,4 +1750,15 @@
 }
 
 
+/* =========================================
+   S-WAVE WORKSPACE BRAND TRANSITION
+========================================= */
 
+
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .staff-brand-section--has-workspace .staff-logo__layer--reveal {
+    animation-duration: 1ms;
+  }
+}

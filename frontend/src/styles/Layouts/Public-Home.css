@@ -19,7 +19,7 @@
 
 /* TRANSPARENT HOMEPAGE */
 
-.pulictopbar-home {
+.publictopbar-home {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -523,13 +523,15 @@
   justify-content: space-between;  
 }
 
+
 /* ===========================
    HOME HERO STATE
 =========================== */
 
 .publicnavbar-transparent .public-nav-dropdown,
 .publicnavbar-transparent .public-nav-linked a,
-.publicnavbar-transparent .public-navbar-links li {
+.publicnavbar-transparent .public-navbar-links li, 
+.publicnavbar-transparent .public-navbar-logo {
   color: #ffffff;
 }
 
@@ -540,11 +542,11 @@
 .publicnavbar-transparent .public-nav-dropdown svg {
   color: white;
 }
-.publicnavbar-transparent .appointment-btn {
+/* .publicnavbar-transparent .public_appointment-btn {
   background: transparent;
   border: 1px solid rgba(255,255,255,0.9);
   color: white;
-}
+} */
 
 .publicnavbar-transparent .appointment-btn:hover {
   background: rgba(255,255,255,0.12);
@@ -554,12 +556,41 @@
 .public-navbar-logo{
   margin-left: 40px;
 }
-.public-navbar-logo img {
+/* .public-navbar-logo img {
   height: 60px;
   width: auto;
   object-fit: contain;
+} */
+.public-navbar-logo svg {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
 }
 
+/* =========================================
+   HOSPITAL BRAND — NAVBAR THEME
+========================================= */
+
+/* Smooth text transitions */
+.public-navbar-logo .hospital-logo__name,
+.public-navbar-logo .hospital-logo__tagline {
+  transition: color 0.35s ease;
+}
+
+/* TRANSPARENT NAVBAR */
+.publicnavbar-transparent .hospital-logo__name,
+.publicnavbar-transparent .hospital-logo__tagline {
+  color: #ffffff !important;
+}
+
+/* SOLID NAVBAR */
+.publicnavbar-solid .hospital-logo__name {
+  color: var(--primary) !important;
+}
+
+.publicnavbar-solid .hospital-logo__tagline {
+  color: var(--text-dark) !important;
+}
 
 /* ===== LINKS ===== */
 

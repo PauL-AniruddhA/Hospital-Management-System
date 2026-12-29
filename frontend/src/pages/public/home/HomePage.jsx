@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "../../../styles/Public/home.css";
 // import hero1 from "../../../assets/hero-images/Hoispital Image 3.png";
-import hero1 from "../../../assets/hero-images/AMS Hospital 1.png";
-import hero2 from "../../../assets/hero-images/AMS Hospital 2.png";
-import hero3 from "../../../assets/hero-images/AMS Hospital 3.png";
-import hero4 from "../../../assets/hero-images/AMS Hospital 4.png";
-import hero5 from "../../../assets/hero-images/AMS Hospital 5.png";
-import hero6 from "../../../assets/hero-images/AMS Hospital 6.png";
-import hero7 from "../../../assets/hero-images/AMS Hospital 7.png";
-import hero8 from "../../../assets/hero-images/AMS Hospital 8.png";
-import hero9 from "../../../assets/hero-images/AMS Hospital 9.png";
+import hero1 from "../../../assets/hero-images/AMS Hospital 1.webp";
+import hero2 from "../../../assets/hero-images/AMS Hospital 2.webp";
+import hero3 from "../../../assets/hero-images/AMS Hospital 3.webp";
+import hero4 from "../../../assets/hero-images/AMS Hospital 4.webp";
+import hero5 from "../../../assets/hero-images/AMS Hospital 5.webp";
+import hero6 from "../../../assets/hero-images/AMS Hospital 6.webp";
+import hero7 from "../../../assets/hero-images/AMS Hospital 7.webp";
+import hero8 from "../../../assets/hero-images/AMS Hospital 8.webp";
+import hero9 from "../../../assets/hero-images/AMS Hospital 9.webp";
 // import medicalTeam from "../../../assets/home/Diverse medical team by waterfront skyline.png";
-import medicalTeam from "../../../assets/home/Medical team.png";
+import medicalTeam from "../../../assets/home/Medical team.webp";
 import PublicHome from '../../../layouts/Public_Layout/PublicHome';
 import { Link } from 'react-router-dom';
 import { ShieldPlus, CalendarDays, FlaskConical, Stethoscope, Building2, HeartPulse, ClipboardList, Pill, Ambulance, MapPin, Search, ArrowRight, Bell, UserRound, ChevronDown, Menu } from 'lucide-react';
@@ -48,13 +48,19 @@ const HomePage = ({ onSearch }) => {
   const transitionTimeout = useRef(null);
   const revealTimeout = useRef(null);
 
-  // Preload images
+  // Preload only the next hero image
   useEffect(() => {
-    HERO_IMAGES.forEach((src) => {
-      const image = new Image();
-      image.src = src;
-    });
-  }, []);
+    const nextIndex = (activeImage + 1) % HERO_IMAGES.length;
+
+    const image = new Image();
+    image.decoding = "async";
+    image.src = HERO_IMAGES[nextIndex];
+
+    return () => {
+      image.onload = null;
+      image.onerror = null;
+    };
+  }, [activeImage]);
 
   // Background transition
   const changeBackground = useCallback(
@@ -117,14 +123,6 @@ const HomePage = ({ onSearch }) => {
 
   // const authenticated = isAuthenticated();
   // const role = getRole();
-  const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 15000);
-
-    return () => clearInterval(timer);
-  }, []);
   return (
     <>
       <PublicHome>
@@ -163,12 +161,6 @@ const HomePage = ({ onSearch }) => {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              {/* <defs>
-                        <linearGradient id="amsWavePale" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#c9e1ff" />
-                            <stop offset="100%" stopColor="#f6f9ff" />
-                        </linearGradient>
-                    </defs> */}
 
               {/* bright blue */}
               <path fill="#55aaf8" d="M0,10 C120,12 230,45 360,70 C500,97 660,109 800,109 C960,109 1120,100 1260,74 C1400,46 1490,6 1600,3 V125 H0 Z" />
@@ -343,7 +335,12 @@ const HomePage = ({ onSearch }) => {
 
               <div>
                 <div className="advertisement-image">
-                  <img src={medicalTeam} alt="Medical Team" />
+                  <img
+                    src={medicalTeam}
+                    alt="AMS Hospital medical team"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
               </div>

@@ -1,0 +1,865 @@
+
+/* =========================================
+   AMS HOSPITAL - RECEPTIONIST DASHBOARD
+========================================= */
+
+.reception-dashboard {
+  --primary: #0964d9;
+  --primary-dark: #0752b8;
+  --primary-soft: #edf5ff;
+  --text: #172033;
+  --muted: #77808e;
+  --border: #e5e9ef;
+  --surface: #ffffff;
+  --soft-bg: #f2f4f6;
+  --success: #087b43;
+  --success-bg: #e2f8eb;
+  --danger: #ae2639;
+  --danger-bg: #fce9ed;
+
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f7f9fc;
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.reception-dashboard *,
+.reception-dashboard *::before,
+.reception-dashboard *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.reception-sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 15px;
+  z-index: 5;
+}
+
+.reception-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 4px 25px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.reception-brand-logo {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reception-brand h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0;
+  color: #0755ad;
+  white-space: nowrap;
+}
+
+.reception-brand p {
+  font-size: 9px;
+  font-weight: 600;
+  color: #687487;
+  margin: 4px 0 0;
+  white-space: nowrap;
+}
+
+.reception-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 18px;
+}
+
+.reception-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 49px;
+  border: none;
+  border-radius: 12px;
+  padding: 0 17px;
+  background: transparent;
+  color: #25334a;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reception-nav-item:hover {
+  background: #f0f6ff;
+  color: var(--primary);
+}
+
+.reception-nav-item.active {
+  color: white;
+  background: linear-gradient(105deg, #0871e8, #0754bd);
+  box-shadow: 0 4px 12px rgba(9, 100, 217, 0.15);
+}
+
+.reception-nav-item svg {
+  flex-shrink: 0;
+}
+
+.reception-sidebar-footer {
+  margin-top: auto;
+  padding: 15px 5px;
+}
+
+.reception-sidebar-hospital {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #93bce8;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.reception-main {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px 18px;
+  overflow-y: auto;
+}
+
+/* =========================================
+   TOP WELCOME HEADER
+========================================= */
+
+.reception-topbar {
+  min-height: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 22px;
+  margin-bottom: 15px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(239, 247, 255, 0.98),
+      rgba(255, 255, 255, 0.90)
+    );
+
+  border: 1px solid #e2eaf5;
+  border-radius: 17px;
+  box-shadow: 0 2px 9px rgba(29, 72, 120, 0.05);
+}
+
+.reception-welcome {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.reception-wave {
+  color: #f3b52e;
+  display: flex;
+  align-items: center;
+}
+
+.reception-welcome h1 {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.reception-welcome p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  font-weight: 550;
+  color: #586779;
+}
+
+.reception-topbar-info {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.reception-date-time {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.reception-date-time div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reception-date-time svg {
+  color: #546579;
+}
+
+.reception-icon-button,
+.reception-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #34435b;
+}
+
+.reception-icon-button {
+  position: relative;
+}
+
+.reception-notification-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: #e53935;
+  border-radius: 50%;
+}
+
+.reception-profile {
+  gap: 9px;
+}
+
+.reception-avatar {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  background: #e4f0ff;
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.reception-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(285px, 0.95fr);
+  gap: 13px;
+  align-items: start;
+}
+
+.reception-left-content,
+.reception-right-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.reception-card {
+  background: var(--surface);
+  border: 1px solid #e9edf2;
+  border-radius: 17px;
+  padding: 17px;
+  box-shadow: 0 3px 12px rgba(24, 55, 90, 0.045);
+  min-width: 0;
+}
+
+/* =========================================
+   PATIENT FLOW
+========================================= */
+
+.reception-flow-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.reception-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+  color: #34445b;
+  margin-bottom: 4px;
+}
+
+.reception-flow-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.reception-flow-heading p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.reception-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.reception-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.reception-status.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.reception-status.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.reception-primary-metrics,
+.reception-admission-grid,
+.reception-financial-grid,
+.reception-performance-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.reception-metric-cell {
+  min-width: 0;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: #fff;
+}
+
+.reception-metric-cell:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+.reception-metric-label {
+  font-size: 10px;
+  color: #606b7a;
+  line-height: 1.35;
+}
+
+.reception-metric-cell strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: #111827;
+}
+
+.reception-metric-cell small {
+  font-size: 10px;
+  color: #697586;
+}
+
+.reception-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.reception-secondary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px;
+  background: #f1f3f5;
+  border-radius: 9px;
+}
+
+.reception-secondary-stat span {
+  font-size: 10px;
+  color: #657080;
+}
+
+.reception-secondary-stat strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* =========================================
+   MIDDLE GRID
+========================================= */
+
+.reception-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px;
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.reception-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.reception-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.reception-section-title svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.reception-section-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+/* =========================================
+   ADMISSION CAPACITY
+========================================= */
+
+.reception-admission-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.reception-admission-grid .reception-metric-cell {
+  padding: 10px 11px;
+  min-height: 53px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reception-admission-grid .reception-metric-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.reception-admission-grid .reception-metric-cell:nth-last-child(-n+3) {
+  border-bottom: none;
+}
+
+.reception-admission-grid .reception-metric-cell strong {
+  font-size: 20px;
+}
+
+.reception-admission-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.reception-admission-summary .reception-secondary-stat {
+  padding: 10px;
+}
+
+.reception-admission-summary .reception-secondary-stat strong {
+  font-size: 18px;
+}
+
+/* =========================================
+   INFORMATION STRIP
+========================================= */
+
+.reception-information-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 9px;
+  background: #edf5ff;
+  color: #36465e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.reception-information-strip svg {
+  flex-shrink: 0;
+  color: #0784ed;
+}
+
+.reception-information-strip strong {
+  color: #0964c6;
+}
+
+/* =========================================
+   OUTLINE BUTTONS
+========================================= */
+
+.reception-outline-button {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 30px;
+  background: #fff;
+
+  font-size: 12px;
+  font-weight: 750;
+  color: #172033;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.reception-outline-button:hover {
+  background: #f1f7ff;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* =========================================
+   FINANCIAL / COLLECTIONS
+========================================= */
+
+.reception-collection-highlight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.reception-collection-highlight > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f1f3f5;
+}
+
+.reception-collection-highlight span {
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.reception-collection-highlight strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.reception-financial-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.reception-financial-grid .reception-metric-cell {
+  min-height: 65px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reception-financial-grid .reception-metric-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.reception-financial-grid .reception-metric-cell:nth-last-child(-n+3) {
+  border-bottom: none;
+}
+
+.reception-financial-grid .reception-metric-cell strong {
+  font-size: 18px;
+}
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.reception-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.reception-action-tile {
+  min-height: 102px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.reception-action-tile:hover {
+  transform: translateY(-2px);
+  border-color: #c8d8ed;
+}
+
+.reception-action-tile span {
+  max-width: 130px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.35;
+  color: #172033;
+}
+
+.reception-action-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reception-action-tile.blue {
+  background: #edf6ff;
+  color: #0872dd;
+}
+
+.reception-action-tile.blue .reception-action-icon {
+  background: #dceeff;
+}
+
+.reception-action-tile.purple {
+  background: #f5f1ff;
+  color: #7952ce;
+}
+
+.reception-action-tile.purple .reception-action-icon {
+  background: #ece3ff;
+}
+
+.reception-action-tile.green {
+  background: #e9faf4;
+  color: #07965b;
+}
+
+.reception-action-tile.green .reception-action-icon {
+  background: #d0f5e6;
+}
+
+.reception-action-tile.orange {
+  background: #fff6ed;
+  color: #eb7c12;
+}
+
+.reception-action-tile.orange .reception-action-icon {
+  background: #ffead6;
+}
+
+/* =========================================
+   RECEPTION PERFORMANCE
+========================================= */
+
+.reception-performance-subtitle {
+  margin: -6px 0 12px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.reception-performance-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.reception-performance-grid .reception-metric-cell {
+  min-height: 54px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reception-performance-grid .reception-metric-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.reception-performance-grid .reception-metric-cell:nth-last-child(-n+3) {
+  border-bottom: none;
+}
+
+.reception-performance-grid .reception-metric-cell strong {
+  font-size: 17px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .reception-sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .reception-dashboard-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.9fr);
+  }
+
+  .reception-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reception-primary-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reception-primary-metrics .reception-metric-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .reception-primary-metrics .reception-metric-cell:nth-child(-n+3) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reception-secondary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+
+  .reception-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reception-right-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .reception-topbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .reception-dashboard {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .reception-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 10px;
+  }
+
+  .reception-brand {
+    padding-bottom: 10px;
+  }
+
+  .reception-navigation {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px 0 3px;
+  }
+
+  .reception-nav-item {
+    width: auto;
+    min-width: max-content;
+    padding: 0 13px;
+    min-height: 40px;
+  }
+
+  .reception-sidebar-footer {
+    display: none;
+  }
+
+  .reception-main {
+    padding: 10px;
+    overflow: visible;
+  }
+
+  .reception-topbar {
+    align-items: flex-start;
+    padding: 13px;
+  }
+
+  .reception-topbar-info {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .reception-right-content {
+    display: flex;
+  }
+
+  .reception-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reception-primary-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reception-primary-metrics .reception-metric-cell:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+
+  .reception-primary-metrics .reception-metric-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .reception-primary-metrics .reception-metric-cell:nth-child(-n+4) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reception-secondary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reception-card {
+    padding: 13px;
+  }
+}

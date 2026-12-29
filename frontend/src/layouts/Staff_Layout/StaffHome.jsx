@@ -313,6 +313,7 @@ export default function StaffHome({ entity, user, onQuickAction, onViewAllMessag
           profile={profile}
           onViewAllMessages={onViewAllMessages}
           onViewAllNotifications={onViewAllNotifications}
+          workspaceSwitcher={config.workspaceSwitcher}
         />
       )}
 

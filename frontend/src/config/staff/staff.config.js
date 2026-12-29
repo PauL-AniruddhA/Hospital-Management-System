@@ -4,6 +4,8 @@ import { STAFF_DEFAULT_CONFIG } from "./staffDefaults.config";
 import { DOCTOR_CONFIG } from "../doctor/doc_index";
 import { ADMIN_CONFIG } from "../admin/admin_index";
 import { RECEPTIONIST_CONFIG } from "../receptionist/receptionist_index";
+import { PATIENT_REGISTRATION_CONFIG } from "../receptionist/Registration/pat_registration_index";
+
 
 // Add this import when the configuration is available.
 // import { LAB_TECHNICIAN_CONFIG } from "../lab-technician/lab_index";
@@ -12,6 +14,8 @@ const ENTITY_CONFIGS = {
   doctor: DOCTOR_CONFIG,
   admin: ADMIN_CONFIG,
   receptionist: RECEPTIONIST_CONFIG,
+  patient_registration :PATIENT_REGISTRATION_CONFIG
+
 
   // labTechnician: LAB_TECHNICIAN_CONFIG,
 };
